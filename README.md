@@ -1,83 +1,97 @@
-____________________________________________________________________________________
+# Clasificación automática de calidad y tamaño de frutas
 
+Proyecto final del curso **Algoritmos y Programación III**, Universidad Icesi, semestre 2026-2.
 
-# Project Template
-This is the template for the Project I course at the IA Master, Universidad Icesi, Cali Colombia
+#### Estado del proyecto: Activo
 
-This template is based on the template proposed by the [Data Science Working Group] (https://github.com/sfbrigade/data-science-wg) Code for the [San Francisco’s Code initiative](https://github.com/sfbrigade/data-science-wg) 
+## Objetivo
+Desarrollar un sistema de visión por computadora que, a partir de una imagen de **una fruta individual**, asigne una **clase de calidad** (Buena, Regular, Mala) y estime su **tamaño relativo** (pequeño, mediano, grande). Se comparan modelos de machine learning clásico, una red MLP y una red convolucional (CNN), siguiendo la metodología **CRISP-DM**. La solución se despliega en una interfaz gráfica que permite cargar una imagen o capturarla con la cámara.
 
-*Instructions: Edit this template filling in the titles, information, and links! Feel free to stray a bit to suit your project but try to provide the main information for reviews and feedback purposes.*
-## Remove this table after updating your project's information
-____________________________________________________________________________________
+## Integrantes
 
-# Project Name
-This project is a part of the  **Proyecto 1 de Innovación Tecnológica** course in the Applied Artificial Intelligence Master, Universidad Icesi, Cali Colombia. 
+| Rol | Nombre | GitHub | Responsabilidades |
+|-----|--------|--------|-------------------|
+| Integrante A | _por completar_ | _@usuario_ | Repositorio, datos (EDA, segmentación, partición, características), ML clásico |
+| Integrante B | _por completar_ | _@usuario_ | CNN, evaluación comparativa de modelos |
+| Integrante C | _por completar_ | _@usuario_ | MLP, interfaz gráfica, ética e impactos, video |
 
-#### -- Project Status: [Active, On-Hold, Completed]
+**Profesor:** _por completar_
 
-## Contributing Members
+## Estructura del repositorio (por fases de CRISP-DM)
 
-**Team Leader: [Full Name](https://github.com/[github handle])(@slackHandle)**
-**Instructor: [Full Name](https://github.com/[github handle])(@slackHandle)**
+```
+├── app/                    # 6. Despliegue: interfaz gráfica (Streamlit/Tkinter)
+├── data/                   # Datos (NO se suben a Git, ver data/README.md)
+│   ├── raw/                #    Imágenes originales
+│   ├── interim/            #    Recortes segmentados y máscaras
+│   ├── processed/          #    Imágenes listas para entrenar
+│   └── annotations/        #    manifest.csv, etiquetas, partición (sí se suben)
+├── docs/                   # Informe IEEE, diagrama CRISP-DM, ética, impactos
+├── experiments/
+│   ├── results/            # Métricas de cada modelo (CSV/JSON)
+│   ├── figures/            # Gráficas generadas
+│   └── checkpoints/        # Modelos entrenados (no se suben si pesan mucho)
+├── notebooks/              # Un notebook por fase; cada uno tiene un solo dueño
+├── src/                    # Código reutilizable
+│   ├── data/               #    Inventario, limpieza, segmentación, partición
+│   ├── features/           #    Extracción de características manuales
+│   ├── models/             #    Definición y entrenamiento de modelos
+│   ├── evaluation/         #    Métricas y comparación
+│   └── utils/              #    Configuración común (semilla, rutas, etiquetas)
+├── tests/
+├── requirements.txt
+└── README.md
+```
 
-#### Other Members:
+### Notebooks
 
-|Name     |  Email   | 
-|---------|-----------------|
-|[Full Name](https://github.com/[github handle])| @johnDoe        |
-|[Full Name](https://github.com/[github handle]) |     @janeDoe    |
+| Notebook | Fase CRISP-DM | Responsable |
+|----------|---------------|-------------|
+| `01_comprension_negocio.ipynb` | 1. Comprensión del negocio | A / C |
+| `02_eda.ipynb` | 2. Comprensión de los datos | A |
+| `03_preparacion_datos.ipynb` | 3. Preparación (segmentación, partición, características) | A |
+| `04a_ml_clasico.ipynb` | 4. Modelado: regresión logística, SVM, Random Forest/XGBoost | A |
+| `04b_cnn.ipynb` | 4. Modelado: CNN | B |
+| `04c_mlp.ipynb` | 4. Modelado: MLP | C |
+| `05_evaluacion.ipynb` | 5. Evaluación comparativa | B |
+| `app/app.py` | 6. Despliegue | C |
 
-## Contact
-* Feel free to contact the team leader or the instructor with any questions or if you are interested in contributing!
+## Datos
+Ver [data/README.md](data/README.md) para las fuentes, cómo descargarlas y dónde ubicarlas.
 
+## Cómo empezar
 
-## Project Intro/Objective
-The purpose of this project is ________. (Describe the main goals of the project and potential civic impact. Limit to a short paragraph, 3-6 Sentences)
+1. Clonar el repositorio:
+   ```bash
+   git clone <url-del-repositorio>
+   cd ProyectoFinal_APO3_CalidadFrutas
+   ```
+2. Crear un entorno virtual e instalar dependencias:
+   ```bash
+   python -m venv .venv
+   .venv\Scripts\activate        # Windows
+   pip install -r requirements.txt
+   ```
+3. Descargar los datos según [data/README.md](data/README.md).
+4. Ejecutar los notebooks en orden numérico.
 
-### Partner
-This section should be added when there's a partner institution 
-* [Name of Partner organization/Government department etc..]
-* Website for partner
-* Partner contact: [Name of Contact], [slack handle of contact if any]
-* If you do not have a partner leave this section out
+## Reglas de trabajo en equipo
+- **Nunca** trabajar directamente en `main`. Cada integrante usa su propia rama: `a/<tarea>`, `b/<tarea>`, `c/<tarea>`.
+- El trabajo se une a `main` **solo mediante Pull Request**, revisado por otro integrante.
+- **Cada notebook tiene un solo dueño** (ver tabla) para evitar conflictos de Git.
+- Commits pequeños y con mensajes claros (por ejemplo: `Agrega segmentación por umbral HSV`).
+- La semilla y la partición train/val/test se toman **siempre** de `src/utils/config.py` y `data/annotations/`, para que todos los modelos se evalúen sobre los mismos datos.
+- No subir imágenes ni modelos pesados: ya están excluidos en `.gitignore`.
+- Todo dato o código de terceros se cita en este README y en el informe.
 
-### Methods Used
-* Inferential Statistics
-* Machine Learning
-* Data Visualization
-* Predictive Modeling
-* etc.
+## Métodos y tecnologías
+- Python, Jupyter, OpenCV, scikit-image, scikit-learn, XGBoost, PyTorch, Streamlit
+- Segmentación por umbralización y contornos, extracción de características de color, textura y forma
+- Regresión logística, SVM, Random Forest/XGBoost, MLP, CNN
 
-### Technologies
-* R 
-* Python
-* D3
-* PostGres, MySql
-* Pandas, jupyter
-* HTML
-* JavaScript
-* etc. 
+## Referencias de datos y código de terceros
+- Fruit Quality Classification (FruitNet: Indian Fruits Dataset with Quality). Kaggle: https://www.kaggle.com/datasets/ryandpark/fruit-quality-classification
+- _Agregar aquí las demás fuentes de datos y código utilizadas._
 
-## Project Description
-(Provide a more detailed overview of the project.  Talk a bit about your data sources and what questions and hypotheses you are exploring. What specific data analysis/visualization and modeling work are you using to solve the problem? What blockers and challenges are you facing?  Feel free to number or bullet point things here)
-
-## Getting Started
-Instructions for contributors
-1. Clone this repo (for help see this [tutorial](https://help.github.com/articles/cloning-a-repository/)).
-2. Raw Data is being kept [here](Repo folder containing raw data) within this repo.
-
-    *If using offline data mention that and how contributors may obtain the data )*
-    
-3. Data processing/transformation scripts are being kept [here](Repo folder containing data processing scripts/notebooks)
-4. etc...
-
-*If your project is well underway and setup is fairly complicated (ie. requires installation of many packages) create another "setup.md" file and link to it here*  
-
-5. Follow setup [instructions](Link to file)
-
-## Featured Notebooks/Analysis/Deliverables
-* [Notebook/Markdown/Slide Deck Title](link)
-* [Notebook/Markdown/Slide DeckTitle](link)
-* [Blog Post](link)
-
-
+## Licencia
+Ver [LICENSE](LICENSE). Estructura basada en la plantilla del curso: https://github.com/miltonsarria/ETLInfrati

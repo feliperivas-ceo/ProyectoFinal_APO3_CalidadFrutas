@@ -1,0 +1,16 @@
+numpy>=2.0
+pandas>=2.2
+matplotlib>=3.8
+seaborn>=0.13
+opencv-python>=4.9
+scikit-image>=0.22
+scikit-learn>=1.5
+xgboost>=2.0
+torch>=2.3
+torchvision>=0.18
+pillow>=10.0
+pillow-heif>=0.16
+imagehash>=4.3
+tqdm>=4.66
+jupyter>=1.0
+streamlit>=1.35

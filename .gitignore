@@ -1,0 +1,39 @@
+# Datos e imágenes (se comparten por la nube, no por Git)
+data/raw/*
+data/interim/*
+data/processed/*
+!data/**/.gitkeep
+*.jpg
+*.jpeg
+*.JPG
+*.png
+*.heic
+*.HEIC
+!docs/figuras/*.png
+!experiments/figures/*.png
+
+# Modelos entrenados pesados
+experiments/checkpoints/*
+!experiments/checkpoints/.gitkeep
+*.pt
+*.pth
+*.h5
+*.keras
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+.ipynb_checkpoints/
+
+# Sistema y editores
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# Documentos temporales de Office
+~$*
