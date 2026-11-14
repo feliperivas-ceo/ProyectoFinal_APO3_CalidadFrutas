@@ -9,8 +9,8 @@ data/processed/*
 *.png
 *.heic
 *.HEIC
-!docs/figuras/*.png
-!experiments/figures/*.png
+!docs/figuras/**/*.png
+!experiments/figures/**/*.png
 
 # Modelos entrenados pesados
 experiments/checkpoints/*
