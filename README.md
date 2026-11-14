@@ -1,6 +1,6 @@
 # Clasificación automática de calidad y tamaño de frutas
 
-Proyecto final del curso **Algoritmos y Programación III**, Universidad Icesi, semestre 2026-2.
+Proyecto final del curso **Algoritmos y Programación III**, Universidad Icesi, Cali, periodo 2026-2.
 
 #### Estado del proyecto: Activo
 
@@ -9,13 +9,13 @@ Desarrollar un sistema de visión por computadora que, a partir de una imagen de
 
 ## Integrantes
 
-| Rol | Nombre | GitHub | Responsabilidades |
-|-----|--------|--------|-------------------|
-| Integrante A | _por completar_ | _@usuario_ | Repositorio, datos (EDA, segmentación, partición, características), ML clásico |
-| Integrante B | _por completar_ | _@usuario_ | CNN, evaluación comparativa de modelos |
-| Integrante C | _por completar_ | _@usuario_ | MLP, interfaz gráfica, ética e impactos, video |
+| Rol | Nombre | Responsabilidades |
+|-----|--------|-------------------|
+| Integrante A | Fabio Felipe Murillo R. ([@feliperivas-ceo](https://github.com/feliperivas-ceo)) | Repositorio, datos (EDA, segmentación, partición, características), ML clásico |
+| Integrante B | Catalina Bernal Barbosa | CNN, evaluación comparativa de modelos |
+| Integrante C | Wilder Garcia Muñoz | MLP, interfaz gráfica, ética e impactos, video |
 
-**Profesor:** _por completar_
+**Profesor:** Uram Sosa Aguirre
 
 ## Estructura del repositorio (por fases de CRISP-DM)
 

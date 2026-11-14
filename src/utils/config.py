@@ -30,6 +30,11 @@ PATHS = {
     "checkpoints": RAIZ / "experiments" / "checkpoints",
 }
 
+# Carpeta donde cada integrante guarda las imágenes originales.
+# Si las imágenes no están en data/raw, definir la variable de entorno
+# APO3_DATA con la ruta (por ejemplo: set APO3_DATA=D:\U\APO3).
+DATA_RAIZ = Path(os.environ.get("APO3_DATA", RAIZ / "data" / "raw"))
+
 # Etiquetas (pendientes de confirmar por el grupo)
 CLASES_CALIDAD = ["buena", "regular", "mala"]
 CLASES_TAMANO = ["pequeno", "mediano", "grande"]

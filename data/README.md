@@ -24,7 +24,37 @@ data/raw/
 - Las fotos de FruitNet vienen en ráfagas (nombres con marcas de tiempo seguidas). La partición se hace **por grupos de ráfaga** para evitar fuga de datos entre train y test.
 - Los archivos `.HEIC` se convierten a JPG antes de procesarlos.
 
+## Si las imágenes están en otra carpeta
+No hace falta copiarlas a `data/raw/`. Basta con indicar la ruta con la variable de entorno `APO3_DATA` (debe contener las carpetas `FruitNetIndian_Fruits`, `archive2` y `Photos of Fruits and Vegetables _ APO III`):
+
+```bash
+set APO3_DATA=D:\U\APO3
+```
+
+## Generar el manifiesto
+Desde la raíz del repositorio:
+
+```bash
+python -m src.data.inventario --raiz "D:/U/APO3"
+```
+
+El script recorre las fuentes válidas, calcula metadatos y hashes de cada imagen, agrupa las ráfagas y escribe `data/annotations/manifest.csv`.
+
 ## Anotaciones (`data/annotations/`)
-- `manifest.csv`: una fila por imagen o recorte, con columnas `ruta, fuente, fruta, calidad, tamano, diametro_norm, ancho, alto, es_gris, grupo, split`.
-- Calidad: `buena`, `regular`, `mala`.
+- `manifest.csv`: una fila por imagen, con estas columnas:
+
+| Columna | Significado |
+|---------|-------------|
+| `ruta` | Ruta relativa a la carpeta raíz de datos |
+| `fuente` | `fruitnet`, `archive2` o `propias` |
+| `fruta` | Fruta en español |
+| `calidad` | `buena`, `mala`, `mixta` (varias frutas sin etiqueta individual) o `sin_etiquetar` |
+| `formato`, `archivo`, `ancho`, `alto` | Datos del archivo |
+| `es_gris` | La imagen está en escala de grises |
+| `md5`, `duplicado_exacto` | Hash del archivo y si es copia exacta de otra imagen |
+| `phash` | Hash perceptual, para detectar imágenes visualmente casi iguales |
+| `grupo` | Ráfaga de fotos (por hora de captura y similitud visual); la partición se hace por grupo |
+| `tamano`, `diametro_norm`, `split` | Se llenan en la segmentación y la partición |
+
+- Calidad final del proyecto: `buena`, `regular`, `mala`.
 - Tamaño: `pequeno`, `mediano`, `grande`, a partir del diámetro normalizado de la máscara.
