@@ -61,6 +61,8 @@ Ver [data/README.md](data/README.md) para las fuentes, cómo descargarlas y dón
 
 ## Cómo empezar
 
+> **Guía completa paso a paso:** [docs/GUIA_EJECUCION.md](docs/GUIA_EJECUCION.md). Explica cómo instalar, dónde poner las imágenes, cómo generar los recortes y cómo cargar los datos en los modelos.
+
 1. Clonar el repositorio:
    ```bash
    git clone <url-del-repositorio>
@@ -72,8 +74,12 @@ Ver [data/README.md](data/README.md) para las fuentes, cómo descargarlas y dón
    .venv\Scripts\activate        # Windows
    pip install -r requirements.txt
    ```
-3. Descargar los datos según [data/README.md](data/README.md).
-4. Ejecutar los notebooks en orden numérico.
+3. Descargar las imágenes originales e indicar su carpeta con la variable `APO3_DATA` (ver [data/README.md](data/README.md)).
+4. Generar las imágenes recortadas:
+   ```bash
+   python -m src.data.recortes --raiz "D:/U/APO3" --solo-imagenes
+   ```
+5. Ejecutar los notebooks en orden numérico.
 
 ## Reglas de trabajo en equipo
 - **Nunca** trabajar directamente en `main`. Cada integrante usa su propia rama: `a/<tarea>`, `b/<tarea>`, `c/<tarea>`.

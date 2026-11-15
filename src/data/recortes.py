@@ -122,12 +122,42 @@ def asignar_tamano(rec: pd.DataFrame) -> pd.DataFrame:
     return rec
 
 
+def verificar_imagenes() -> bool:
+    """Comprueba que exista la imagen de cada recorte listado en recortes.csv."""
+    rec = pd.read_csv(PATHS["annotations"] / "recortes.csv")
+    rec = rec[rec["id_recorte"].notna()]
+    faltan = [r for r in rec["ruta_recorte"] if not (PATHS["interim"] / r).exists()]
+    ok = rec[rec["estado"] == "ok"]
+    faltan_ok = sum(not (PATHS["interim"] / r).exists() for r in ok["ruta_recorte"])
+    print(f"Recortes en recortes.csv: {len(rec)} (ok: {len(ok)})")
+    print(f"Imágenes que faltan: {len(faltan)} (de recortes ok: {faltan_ok})")
+    if faltan:
+        print("Ejemplos de faltantes:", *faltan[:5], sep="\n  ")
+    else:
+        print("Todo listo: están todas las imágenes de los recortes.")
+    return not faltan
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--raiz", type=Path, default=DATA_RAIZ)
     parser.add_argument("--procesos", type=int, default=10)
     parser.add_argument("--limite", type=int, default=None, help="Procesar solo N imágenes (prueba)")
+    parser.add_argument(
+        "--solo-imagenes",
+        action="store_true",
+        help="Genera las imágenes de los recortes sin sobrescribir recortes.csv (para B y C)",
+    )
+    parser.add_argument(
+        "--verificar",
+        action="store_true",
+        help="Solo comprueba que existan las imágenes de todos los recortes de recortes.csv",
+    )
     args = parser.parse_args()
+
+    if args.verificar:
+        verificar_imagenes()
+        return
 
     man = pd.read_csv(PATHS["manifest"])
     man = man[~man["duplicado_exacto"]]
@@ -139,6 +169,10 @@ def main() -> None:
     with ProcessPoolExecutor(max_workers=args.procesos) as ex:
         for res in tqdm(ex.map(procesar, tareas, chunksize=16), total=len(tareas), desc="segmentando"):
             filas.extend(res)
+
+    if args.solo_imagenes:
+        verificar_imagenes()
+        return
 
     rec = pd.DataFrame(filas)
     cols = ["ruta", "fuente", "fruta", "calidad", "grupo", "es_gris"]
