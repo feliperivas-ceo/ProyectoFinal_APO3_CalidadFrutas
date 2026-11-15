@@ -56,5 +56,27 @@ El script recorre las fuentes válidas, calcula metadatos y hashes de cada image
 | `grupo` | Ráfaga de fotos (por hora de captura y similitud visual); la partición se hace por grupo |
 | `tamano`, `diametro_norm`, `split` | Se llenan en la segmentación y la partición |
 
+- `recortes.csv`: una fila por fruta segmentada (ver abajo).
 - Calidad final del proyecto: `buena`, `regular`, `mala`.
+
+## Segmentación y recortes
+Cada imagen se segmenta y cada fruta se guarda con el fondo en negro en `data/interim/recortes/<fuente>/` (no se sube a Git). Para regenerarlos:
+
+```bash
+python -m src.data.recortes --raiz "D:/U/APO3"
+```
+
+Columnas principales de `recortes.csv`:
+
+| Columna | Significado |
+|---------|-------------|
+| `id_recorte`, `ruta_recorte` | Identificador y ruta del recorte (relativa a `data/interim/`) |
+| `id_imagen`, `ruta`, `grupo` | Imagen de origen y su grupo de ráfaga |
+| `fuente`, `fruta`, `calidad` | Heredadas de la imagen; Mixed y fotos propias quedan `sin_etiquetar` |
+| `n_frutas_imagen` | Frutas detectadas en la misma imagen |
+| `area_frac`, `diametro_norm`, `circularidad`, `solidez`, `toca_borde` | Descriptores de la máscara |
+| `estado`, `motivos` | `ok` o `revisar`, y por qué (`gris`, `muy_grande`, `primer_plano`, `forma_irregular`, `posibles_varias`) |
+| `tamano` | `pequeno`, `mediano` o `grande` por terciles de `diametro_norm` dentro de cada fruta (solo recortes ok) |
+
+Los modelos deben entrenarse **solo con recortes `ok`**.
 - Tamaño: `pequeno`, `mediano`, `grande`, a partir del diámetro normalizado de la máscara.
