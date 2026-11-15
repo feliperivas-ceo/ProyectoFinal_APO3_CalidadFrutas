@@ -143,7 +143,7 @@ Debe decir **"Imágenes que faltan: 0"**. Después puedes borrar `recortes.zip`.
 **Opción B: generarlas tú** a partir de las imágenes originales (pasos 4 y 5). Tarda unos 30 a 45 minutos y usa todos los núcleos del procesador:
 
 ```bash
-python -m src.data.recortes --raiz "D:/U/APO3" --solo-imagenes
+python -m src.data.recortes --raiz "D:/Datos/APO3" --solo-imagenes
 ```
 
 Al final debe decir **"Imágenes que faltan: 0"**.

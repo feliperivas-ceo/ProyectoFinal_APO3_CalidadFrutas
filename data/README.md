@@ -1,21 +1,35 @@
 # Datos
 
-Las imágenes **no se suben a GitHub** por su tamaño. Cada integrante las descarga y las ubica en `data/raw/` con esta estructura. Solo se versionan los archivos de `data/annotations/` (manifiesto, etiquetas y partición).
+Las imágenes **no se guardan en el repositorio** por su tamaño. Solo se versionan los archivos de `data/annotations/` (manifiesto, recortes con etiquetas y partición, características y anotaciones).
+
+## Dónde descargarlas
+Release **[datos-v1](https://github.com/feliperivas-ceo/ProyectoFinal_APO3_CalidadFrutas/releases/tag/datos-v1)** del repositorio:
+
+| Archivo | ¿Necesario? | Dónde se descomprime | Resultado |
+|---------|:-----------:|----------------------|-----------|
+| `recortes.zip` | ✅ Sí | `data\interim\` | `data\interim\recortes\<fuente>\*.png` |
+| `imagenes_originales_parte1.zip` | Opcional | Una carpeta fuera del proyecto, por ejemplo `D:\Datos` | `D:\Datos\APO3\...` |
+| `imagenes_originales_parte2.zip` | Opcional | La misma carpeta | Se junta con la parte 1 |
+| `imagenes_originales_parte3.zip` | Opcional | La misma carpeta | Se junta con la parte 1 |
+
+Las imágenes originales solo se necesitan para volver a correr la segmentación o los notebooks 02 y 03. Su estructura debe quedar así, con los nombres exactos:
 
 ```
-data/raw/
-├── fruitnet/            # FruitNet: Bad Quality_Fruits, Good Quality_Fruits, Mixed Qualit_Fruits
-├── archive2/            # Durazno, granada y fresa: fresh_* / rotten_*
-└── propias/             # Fotos tomadas por el grupo (y las compartidas por la clase)
+APO3/
+├── FruitNetIndian_Fruits/FruitNetDataset/      # Bad Quality_Fruits, Good Quality_Fruits, Mixed Qualit_Fruits
+├── archive2/                                   # fresh_*_done, rotten_*_done
+└── Photos of Fruits and Vegetables _ APO III/  # fotos propias
 ```
+
+Paso a paso en [docs/GUIA_EJECUCION.md](../docs/GUIA_EJECUCION.md) (pasos 4 a 6).
 
 ## Fuentes
 
-| Carpeta | Fuente | Contenido | Uso |
-|---------|--------|-----------|-----|
-| `fruitnet/` | [Fruit Quality Classification (Kaggle)](https://www.kaggle.com/datasets/ryandpark/fruit-quality-classification) | 6 frutas (manzana, banano, guayaba, lima, naranja, granada) en calidad buena y mala, más la carpeta Mixed | Base principal |
-| `archive2/` | _Completar enlace y autor_ | Durazno, granada y fresa, frescas y podridas (imágenes de stock, fondo blanco) | Complemento |
-| `propias/` | Recolección propia del grupo y de la clase | Fotos de mercado y hogar | Evaluación y enriquecimiento |
+| Carpeta | Fuente | Contenido | ¿Se usa en los modelos? |
+|---------|--------|-----------|:-----------------------:|
+| `FruitNetIndian_Fruits/FruitNetDataset` | [Fruit Quality Classification (Kaggle)](https://www.kaggle.com/datasets/ryandpark/fruit-quality-classification) | 6 frutas (manzana, banano, guayaba, lima, naranja, granada) en calidad buena y mala, más la carpeta Mixed | ✅ Base principal |
+| `archive2` | Bancos de imágenes (Alamy, Getty, Shutterstock, Vecteezy) | Durazno, granada y fresa, frescas y podridas | ❌ Licencia no verificada (ver `docs/DEFINICION_ETIQUETAS.md`) |
+| `Photos of Fruits and Vegetables _ APO III` | Recolección propia del grupo y de la clase | Fotos de mercado y hogar | ✅ Prueba externa |
 
 ## Advertencias
 - En la descarga original, `Processed Images_Fruits` es **un duplicado exacto** de `FruitNetDataset`. Usar solo `FruitNetDataset`.
@@ -24,12 +38,14 @@ data/raw/
 - Las fotos de FruitNet vienen en ráfagas (nombres con marcas de tiempo seguidas). La partición se hace **por grupos de ráfaga** para evitar fuga de datos entre train y test.
 - Los archivos `.HEIC` se convierten a JPG antes de procesarlos.
 
-## Si las imágenes están en otra carpeta
-No hace falta copiarlas a `data/raw/`. Basta con indicar la ruta con la variable de entorno `APO3_DATA` (debe contener las carpetas `FruitNetIndian_Fruits`, `archive2` y `Photos of Fruits and Vegetables _ APO III`):
+## Indicar dónde están las imágenes originales
+Con la variable de entorno `APO3_DATA`, apuntando a la carpeta `APO3` (la que contiene `FruitNetIndian_Fruits`, `archive2` y `Photos of Fruits and Vegetables _ APO III`):
 
 ```bash
-set APO3_DATA=D:\U\APO3
+setx APO3_DATA "D:\Datos\APO3"
 ```
+
+Si no se define, el proyecto las busca en `data/raw/`.
 
 ## Generar el manifiesto
 Desde la raíz del repositorio:

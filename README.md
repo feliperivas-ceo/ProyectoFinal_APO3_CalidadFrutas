@@ -57,18 +57,28 @@ Desarrollar un sistema de visión por computadora que, a partir de una imagen de
 | `app/app.py` | 6. Despliegue | C |
 
 ## Datos
-Ver [data/README.md](data/README.md) para las fuentes, cómo descargarlas y dónde ubicarlas.
+Las imágenes **no están dentro del repositorio** por su tamaño. Se descargan como zip desde el Release **[datos-v1](https://github.com/feliperivas-ceo/ProyectoFinal_APO3_CalidadFrutas/releases/tag/datos-v1)**:
+
+| Archivo | ¿Necesario? | Dónde se descomprime |
+|---------|:-----------:|----------------------|
+| `recortes.zip` (~705 MB) | ✅ **Sí** | Dentro del proyecto, en `data\interim\` |
+| `imagenes_originales_parte1/2/3.zip` (~3,4 GB en total) | Opcional | Las tres en una misma carpeta **fuera** del proyecto; luego configurar `APO3_DATA` |
+
+Las fuentes, las etiquetas y las columnas de cada archivo están en [data/README.md](data/README.md).
 
 ## Cómo empezar
 
-> **Guía completa paso a paso:** [docs/GUIA_EJECUCION.md](docs/GUIA_EJECUCION.md). Explica cómo instalar, dónde poner las imágenes, cómo generar los recortes y cómo cargar los datos en los modelos.
+> **Guía completa paso a paso:** [docs/GUIA_EJECUCION.md](docs/GUIA_EJECUCION.md). Explica cómo instalar, cómo descargar y dónde poner las imágenes, cómo cargar los datos en los modelos y cómo anotar la clase Regular.
 >
 > **Clases, frutas y criterios de anotación:** [docs/DEFINICION_ETIQUETAS.md](docs/DEFINICION_ETIQUETAS.md).
 
-1. Clonar el repositorio:
+Resumen:
+
+1. Clonar el repositorio y crear tu rama:
    ```bash
-   git clone <url-del-repositorio>
+   git clone https://github.com/feliperivas-ceo/ProyectoFinal_APO3_CalidadFrutas.git
    cd ProyectoFinal_APO3_CalidadFrutas
+   git switch -c b/cnn
    ```
 2. Crear un entorno virtual e instalar dependencias:
    ```bash
@@ -76,12 +86,13 @@ Ver [data/README.md](data/README.md) para las fuentes, cómo descargarlas y dón
    .venv\Scripts\activate        # Windows
    pip install -r requirements.txt
    ```
-3. Descargar las imágenes originales e indicar su carpeta con la variable `APO3_DATA` (ver [data/README.md](data/README.md)).
-4. Generar las imágenes recortadas:
+3. Descargar `recortes.zip` del [Release datos-v1](https://github.com/feliperivas-ceo/ProyectoFinal_APO3_CalidadFrutas/releases/tag/datos-v1), descomprimirlo en `data\interim\` y comprobar:
    ```bash
-   python -m src.data.recortes --raiz "D:/U/APO3" --solo-imagenes
+   python -m src.data.recortes --verificar
    ```
-5. Ejecutar los notebooks en orden numérico.
+   Debe decir "Imágenes que faltan: 0".
+4. Cargar los datos en los modelos siempre con `src/data/cargar.py` (ver sección 8 de la guía).
+5. Anotar tu parte de la clase Regular: `python -m src.data.anotar --anotador B` (o `C`). Ver sección 9 de la guía.
 
 ## Reglas de trabajo en equipo
 - **Nunca** trabajar directamente en `main`. Cada integrante usa su propia rama: `a/<tarea>`, `b/<tarea>`, `c/<tarea>`.
