@@ -151,7 +151,86 @@ Wilder: las 75 características manuales para el MLP ya están calculadas en `da
 - Usa `test` una sola vez, al final, para el reporte.
 - Guarda tus métricas en `experiments/results/` (Catalina las reúne para la comparación).
 
-## 9. Ejecutar los notebooks de Fabio (opcional)
+## 9. Anotar la clase Regular (Catalina y Wilder)
+
+El dataset original solo trae frutas **buenas** y **malas**, y el enunciado pide 3 o más clases. La clase del medio, **Regular**, se construye a mano: cada integrante mira fotos de frutas sin etiqueta y presiona una tecla con su veredicto.
+
+| Integrante | Comando | Recortes | Estado |
+|------------|---------|:--------:|--------|
+| Fabio (A) | `--anotador A` | 443 | ✅ Terminado |
+| Catalina (B) | `--anotador B` | 443 | ⏳ Pendiente |
+| Wilder (C) | `--anotador C` | 442 | ⏳ Pendiente |
+
+Toma alrededor de **1 hora** (5 a 8 segundos por foto) y no tiene que hacerse de una sentada. **Se necesitan los recortes generados** (paso 6).
+
+### Cómo se hace
+Desde la raíz del repositorio, con el entorno activado:
+
+```bash
+python -m src.data.anotar --anotador B
+```
+
+(Wilder usa `--anotador C`.) Se abre una ventana con una fruta. Haz clic una vez sobre la ventana y responde con el teclado:
+
+| Tecla | Clase | Cuándo |
+|:-----:|-------|--------|
+| `1` | 🟢 **Buena** | Sana, color parejo, sin manchas o con marcas mínimas. *"La compraría a precio normal."* |
+| `2` | 🟡 **Regular** | Algunas manchas o pecas, un poco pasada de madura, un raspón, pero **no podrida**. *"La compraría en descuento o para comérmela hoy."* |
+| `3` | 🔴 **Mala** | Podrida, con moho, hundida, piel rota o manchas negras grandes. *"La botaría."* |
+| `0` | ⚫ **Descartar** | No se ve **una sola fruta** que se pueda juzgar (ver abajo) |
+| `b` | ↩️ | Volver a la foto anterior para corregir |
+| `q` | 💾 | Guardar y salir. Cada respuesta se guarda al instante; con el mismo comando sigues donde quedaste |
+
+Para ver el avance de los tres:
+
+```bash
+python -m src.data.anotar --progreso
+```
+
+### Reglas
+1. **Moho o podredumbre, aunque sea poca ⇒ Mala (3).**
+2. **El color de madurez no es defecto.** Una lima amarilla o una naranja verde no son malas por eso.
+3. **Si dudas entre dos clases, elige la peor.**
+4. **No pienses demasiado:** la primera impresión suele ser la correcta.
+
+### ¿Cuándo descartar (0)?
+La pregunta es: **¿hay UNA fruta que pueda juzgar?** Si la respuesta es sí, anótala con 1, 2 o 3; si no, usa 0.
+
+| Caso | Qué hacer |
+|------|-----------|
+| Fruta completa con **un pedazo de mano o dedos** al lado | ✅ Anota la fruta. La mano no importa |
+| La mano **tapa buena parte** de la fruta, o solo se ve la mano | ⚫ 0 |
+| **Una fruta principal** y un pedacito de otra en el borde | ✅ Anota la fruta principal |
+| **Dos o más frutas completas**, aunque tengan la misma calidad | ⚫ 0 |
+| Varias frutas con **calidades distintas** (por ejemplo, 2 buenas y 1 mala) | ⚫ 0: una imagen solo puede tener una etiqueta |
+| Una hoja, un trozo de fondo, o tan pixelada que no se distingue | ⚫ 0 |
+
+Es normal descartar bastantes (Fabio descartó cerca del 40 %): muchas fotos de la carpeta Mixed tienen frutas pegadas que la segmentación no logró separar. Es mejor tener menos ejemplos bien etiquetados que muchos dudosos. Muchas fotos se ven pixeladas porque las originales son pequeñas; juzga con lo que se alcance a ver.
+
+### ⚠️ Fotos de calibración
+**Las primeras 40 fotos son iguales para los tres** (dicen *CALIBRACION* arriba). Con ellas se mide cuánto coinciden los tres anotadores (kappa de Cohen), y ese dato va al informe. **No comenten esas fotos entre ustedes** hasta que todos terminen: cada uno debe responder con su propio criterio.
+
+### Al terminar
+Tus respuestas quedan en `data/annotations/anotaciones/anotador_B.csv` (o `anotador_C.csv`). Súbelo en tu rama:
+
+```bash
+git switch -c b/anotaciones
+```
+```bash
+git add data/annotations/anotaciones/anotador_B.csv
+```
+```bash
+git commit -m "Agrega anotaciones de calidad del anotador B"
+```
+```bash
+git push -u origin b/anotaciones
+```
+
+Avísale a Fabio. **No ejecuten `--fusionar`:** Fabio junta las respuestas de los tres, calcula el acuerdo y reentrena los modelos con 3 clases cuando estén todos los archivos.
+
+Los criterios completos están en [DEFINICION_ETIQUETAS.md](DEFINICION_ETIQUETAS.md).
+
+## 10. Ejecutar los notebooks de Fabio (opcional)
 
 Para ver o volver a correr el EDA y la preparación de datos:
 
@@ -159,9 +238,9 @@ Para ver o volver a correr el EDA y la preparación de datos:
 jupyter notebook notebooks/
 ```
 
-Los notebooks `02_eda.ipynb` y `03_preparacion_datos.ipynb` ya están ejecutados, así que en GitHub se ven las gráficas sin correrlos. Para volver a ejecutarlos necesitas los pasos 4 a 6.
+Los notebooks `02_eda.ipynb`, `03_preparacion_datos.ipynb` y `04a_ml_clasico.ipynb` ya están ejecutados, así que en GitHub se ven las gráficas sin correrlos. Para volver a ejecutarlos necesitas los pasos 4 a 6.
 
-## 10. Flujo de trabajo con Git
+## 11. Flujo de trabajo con Git
 
 ```bash
 git add <archivos>
@@ -196,3 +275,6 @@ Luego, en GitHub, abre un **Pull Request** hacia `main` y pide que otro integran
 | `python -m src.data.recortes --raiz ... --solo-imagenes` | Genera solo las imágenes recortadas | Todos |
 | `python -m src.data.recortes --verificar` | Comprueba que estén todas las imágenes | Todos |
 | `python -m src.data.particion` | Rehace la partición train/val/test | Solo Fabio |
+| `python -m src.data.anotar --anotador X` | Abre la herramienta de anotación de calidad | Cada uno con su letra (A, B o C) |
+| `python -m src.data.anotar --progreso` | Muestra cuánto lleva cada anotador | Todos |
+| `python -m src.data.anotar --fusionar` | Junta las anotaciones en `recortes.csv` | Solo Fabio, al final |
