@@ -79,4 +79,20 @@ Columnas principales de `recortes.csv`:
 | `tamano` | `pequeno`, `mediano` o `grande` por terciles de `diametro_norm` dentro de cada fruta (solo recortes ok) |
 
 Los modelos deben entrenarse **solo con recortes `ok`**.
+
+## Partición train / val / test
+La columna `split` de `recortes.csv` tiene el subconjunto de cada recorte ok: `train` (70 %), `val` (15 %), `test` (15 %) o `externo` (fotos propias, prueba de generalización). Se reparte **por grupo de ráfaga** y estratificada por fruta y calidad (ver `src/data/particion.py`). Para regenerarla:
+
+```bash
+python -m src.data.particion
+```
+
+**No cambien la partición por su cuenta.** Para cargar los datos usen siempre `src/data/cargar.py`:
+
+```python
+from src.data.cargar import cargar_recortes, leer_imagen, RecortesDataset
+train = cargar_recortes("train")
+```
+
+El subconjunto `test` se usa **solo para la evaluación final**. Para ajustar hiperparámetros se usa `val` o validación cruzada sobre `train`, siempre agrupando por la columna `grupo`.
 - Tamaño: `pequeno`, `mediano`, `grande`, a partir del diámetro normalizado de la máscara.
