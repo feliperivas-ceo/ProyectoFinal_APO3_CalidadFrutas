@@ -23,7 +23,7 @@ import cv2
 import numpy as np
 import pandas as pd
 
-from src.utils.config import CLASES_CALIDAD, CLASES_TAMANO, PATHS, TAMANO_IMAGEN
+from src.utils.config import CLASES_CALIDAD, CLASES_TAMANO, FRUTAS, FUENTES_MODELO, PATHS, TAMANO_IMAGEN
 
 RUTA_RECORTES = PATHS["annotations"] / "recortes.csv"
 CALIDAD_A_ID = {c: i for i, c in enumerate(CLASES_CALIDAD)}
@@ -33,16 +33,20 @@ TAMANO_A_ID = {c: i for i, c in enumerate(CLASES_TAMANO)}
 def cargar_recortes(
     split: str | list[str] | None = None,
     solo_etiquetados: bool = True,
-    frutas: list[str] | None = None,
+    frutas: list[str] | None = FRUTAS,
+    fuentes: list[str] | None = FUENTES_MODELO,
 ) -> pd.DataFrame:
     """Devuelve los recortes aceptados (estado ok) de uno o varios subconjuntos.
 
     split: "train", "val", "test", "externo", una lista de ellos o None (todos).
     solo_etiquetados: si es True, excluye los recortes sin etiqueta de calidad.
-    frutas: lista opcional para filtrar por fruta.
+    frutas: frutas a incluir (por defecto las 6 del proyecto; None = todas).
+    fuentes: fuentes a incluir (por defecto FruitNet y fotos propias; None = todas).
     """
     rec = pd.read_csv(RUTA_RECORTES)
     rec = rec[rec["estado"] == "ok"]
+    if fuentes is not None:
+        rec = rec[rec["fuente"].isin(fuentes)]
     if split is not None:
         rec = rec[rec["split"].isin([split] if isinstance(split, str) else split)]
     if solo_etiquetados:
@@ -93,7 +97,7 @@ try:
         float en [0, 1] con forma (3, H, W), salvo que ``transform`` la cambie.
         """
 
-        def __init__(self, split, transform=None, tamano=TAMANO_IMAGEN, frutas=None):
+        def __init__(self, split, transform=None, tamano=TAMANO_IMAGEN, frutas=FRUTAS):
             self.df = cargar_recortes(split, solo_etiquetados=True, frutas=frutas)
             self.transform = transform
             self.tamano = tamano

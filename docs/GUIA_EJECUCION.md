@@ -104,7 +104,7 @@ Si tu computador tiene pocos núcleos, puedes bajar los procesos, por ejemplo co
 python -c "from src.data.cargar import cargar_recortes, RecortesDataset; print(len(cargar_recortes('train')), 'recortes de train'); x,c,t = RecortesDataset('val')[0]; print(x.shape)"
 ```
 
-Debe imprimir `9153 recortes de train` y `torch.Size([3, 128, 128])`.
+Debe imprimir `8309 recortes de train` y `torch.Size([3, 128, 128])`.
 
 ## 8. Cómo cargar los datos en tus notebooks
 
@@ -119,9 +119,9 @@ from src.utils.config import fijar_semilla
 from src.data.cargar import cargar_recortes, leer_imagen, RecortesDataset, CALIDAD_A_ID, pesos_por_clase
 
 fijar_semilla()
-train = cargar_recortes("train")   # 9.153 recortes
-val   = cargar_recortes("val")     # 2.081
-test  = cargar_recortes("test")    # 1.971: SOLO para la evaluación final
+train = cargar_recortes("train")   # 8.309 recortes
+val   = cargar_recortes("val")     # 1.905
+test  = cargar_recortes("test")    # 1.793: SOLO para la evaluación final
 
 img = leer_imagen(train.loc[0, "ruta_abs"])    # 128x128 RGB, fondo negro
 y   = train["calidad"].map(CALIDAD_A_ID)       # buena = 0, regular = 1, mala = 2

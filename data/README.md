@@ -57,7 +57,7 @@ El script recorre las fuentes válidas, calcula metadatos y hashes de cada image
 | `tamano`, `diametro_norm`, `split` | Se llenan en la segmentación y la partición |
 
 - `recortes.csv`: una fila por fruta segmentada (ver abajo).
-- Calidad final del proyecto: `buena`, `regular`, `mala`.
+- Calidad final del proyecto: `buena`, `regular`, `mala` (criterios en `docs/DEFINICION_ETIQUETAS.md`). Frutas del modelo: banano, granada, guayaba, lima, manzana y naranja; `archive2` queda fuera.
 
 ## Segmentación y recortes
 Cada imagen se segmenta y cada fruta se guarda con el fondo en negro en `data/interim/recortes/<fuente>/` (no se sube a Git). Para regenerarlos:

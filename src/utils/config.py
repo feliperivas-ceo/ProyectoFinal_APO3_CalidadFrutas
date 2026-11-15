@@ -35,10 +35,12 @@ PATHS = {
 # APO3_DATA con la ruta (por ejemplo: set APO3_DATA=D:\U\APO3).
 DATA_RAIZ = Path(os.environ.get("APO3_DATA", RAIZ / "data" / "raw"))
 
-# Etiquetas (pendientes de confirmar por el grupo)
+# Etiquetas definidas en docs/DEFINICION_ETIQUETAS.md
 CLASES_CALIDAD = ["buena", "regular", "mala"]
 CLASES_TAMANO = ["pequeno", "mediano", "grande"]
-FRUTAS = ["manzana", "banano", "guayaba", "lima", "naranja", "granada"]
+FRUTAS = ["banano", "granada", "guayaba", "lima", "manzana", "naranja"]
+# archive2 (bancos de imágenes, licencia no verificada) queda fuera del modelo
+FUENTES_MODELO = ["fruitnet", "propias"]
 
 # Partición train / val / test
 PROPORCIONES = {"train": 0.70, "val": 0.15, "test": 0.15}

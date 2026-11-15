@@ -62,6 +62,8 @@ Ver [data/README.md](data/README.md) para las fuentes, cómo descargarlas y dón
 ## Cómo empezar
 
 > **Guía completa paso a paso:** [docs/GUIA_EJECUCION.md](docs/GUIA_EJECUCION.md). Explica cómo instalar, dónde poner las imágenes, cómo generar los recortes y cómo cargar los datos en los modelos.
+>
+> **Clases, frutas y criterios de anotación:** [docs/DEFINICION_ETIQUETAS.md](docs/DEFINICION_ETIQUETAS.md).
 
 1. Clonar el repositorio:
    ```bash
