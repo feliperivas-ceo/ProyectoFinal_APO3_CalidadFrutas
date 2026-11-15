@@ -8,7 +8,6 @@ Los comandos son para **Windows**. Se ejecutan desde la **carpeta raíz del repo
 
 ## 1. Requisitos
 - **Python 3.11** (también sirve 3.10 o 3.12).
-- **Git**, con acceso al repositorio: pídele a Fabio que te invite como colaborador.
 - Unos **5 GB libres** en disco: imágenes originales más recortes.
 
 ## 2. Clonar el repositorio y crear tu rama
