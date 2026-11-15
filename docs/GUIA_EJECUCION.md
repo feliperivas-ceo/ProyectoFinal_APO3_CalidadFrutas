@@ -130,6 +130,22 @@ w   = pesos_por_clase(train["calidad"])        # pesos para compensar el desbala
 ds = RecortesDataset("train", transform=None)  # PyTorch: (imagen, calidad, tamaño)
 ```
 
+**Para la CNN (Catalina): aumentación de datos y normalización ya definidas** en `src/data/aumentacion.py`:
+
+```python
+from torch.utils.data import DataLoader
+from src.data.aumentacion import transformaciones
+
+ds_train = RecortesDataset("train", transform=transformaciones(entrenamiento=True))   # con aumentación
+ds_val   = RecortesDataset("val",   transform=transformaciones(entrenamiento=False))  # solo normalización
+ds_test  = RecortesDataset("test",  transform=transformaciones(entrenamiento=False))
+dl_train = DataLoader(ds_train, batch_size=64, shuffle=True)
+```
+
+Incluye rotación, volteos, recorte leve y cambios de brillo, contraste y saturación. **No** cambia el matiz ni borra zonas, porque eso alteraría la calidad visible. La justificación está en el notebook 03. La interfaz de Wilder debe usar `transformaciones(entrenamiento=False)` para preparar la imagen antes de pasarla a la CNN.
+
+Wilder: las 75 características manuales para el MLP ya están calculadas en `data/annotations/caracteristicas.csv.gz` (columnas `split` y `calidad` incluidas). No hace falta generar los recortes para entrenar el MLP.
+
 **Reglas para que la comparación entre modelos sea justa:**
 - No cambies la partición ni crees otra.
 - Ajusta hiperparámetros con `val`, o con validación cruzada sobre `train` **agrupando por la columna `grupo`** (`GroupKFold`).
