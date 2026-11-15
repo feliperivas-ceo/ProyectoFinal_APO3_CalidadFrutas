@@ -41,51 +41,106 @@ pip install -r requirements.txt
 
 Si `activate` da error de permisos en PowerShell, ejecuta una vez `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` o usa la terminal `cmd`.
 
-## 4. Conseguir las imágenes originales
+## 4. Descargar los datos
 
-Las imágenes **no están en GitHub** porque pesan varios GB. Fabio las comparte por Drive. Descarga la carpeta completa y descomprímela, por ejemplo en `D:\U\APO3`. Debe quedar así, **con estos nombres exactos**:
+Las imágenes **no están dentro del repositorio** porque pesan varios GB. Están adjuntas como archivos zip en el Release **`datos-v1`** del repositorio:
+
+**https://github.com/feliperivas-ceo/ProyectoFinal_APO3_CalidadFrutas/releases/tag/datos-v1**
+
+| Archivo | Tamaño | ¿Lo necesito? | Dónde se descomprime |
+|---------|:------:|:-------------:|----------------------|
+| `recortes.zip` | ~705 MB | ✅ **Sí**: para entrenar la CNN y para anotar | **Dentro del proyecto**, en `data\interim\` (paso 6) |
+| `imagenes_originales_parte1.zip` | ~545 MB | Opcional | **Fuera del proyecto**, en cualquier carpeta |
+| `imagenes_originales_parte2.zip` | ~1,4 GB | Opcional | En la **misma** carpeta que la parte 1 |
+| `imagenes_originales_parte3.zip` | ~1,4 GB | Opcional | En la **misma** carpeta que la parte 1 |
+
+**Las imágenes originales solo hacen falta** si quieres volver a correr la segmentación o los notebooks 02 y 03. Para entrenar modelos, para el MLP (que usa `caracteristicas.csv.gz`) y para anotar, **basta con `recortes.zip`**.
+
+Puedes descargarlos desde la página del Release, o con GitHub CLI desde la raíz del repositorio:
+
+```bash
+gh release download datos-v1 -p "recortes.zip"
+```
+```bash
+gh release download datos-v1 -p "imagenes_originales_*" -D D:\Datos
+```
+
+### Si descargas las imágenes originales
+Descomprime **las tres partes en la misma carpeta**, por ejemplo `D:\Datos`. Cada zip trae una carpeta `APO3` y, al descomprimir las tres, se juntan en una sola `D:\Datos\APO3` completa (la parte 2 y la 3 son la granada buena, dividida porque GitHub solo acepta archivos de hasta 2 GB):
+
+```bash
+Expand-Archive D:\Datos\imagenes_originales_parte1.zip -DestinationPath D:\Datos
+```
+```bash
+Expand-Archive D:\Datos\imagenes_originales_parte2.zip -DestinationPath D:\Datos
+```
+```bash
+Expand-Archive D:\Datos\imagenes_originales_parte3.zip -DestinationPath D:\Datos
+```
+
+Debe quedar así, **con estos nombres exactos**:
 
 ```
-D:\U\APO3\
+D:\Datos\APO3\
 ├── FruitNetIndian_Fruits\FruitNetDataset\   (Bad Quality_Fruits, Good Quality_Fruits, Mixed Qualit_Fruits)
 ├── archive2\                                (fresh_*_done, rotten_*_done)
 └── Photos of Fruits and Vegetables _ APO III\
 ```
 
-Las carpetas `Processed Images_Fruits` y `archive1` **no hacen falta**: son copias duplicadas.
+> No cambies los nombres de carpetas ni de archivos. El manifiesto (`data/annotations/manifest.csv`) guarda las rutas relativas a esta carpeta.
 
-> Los nombres de carpetas y archivos deben ser idénticos a los del computador de Fabio. El manifiesto (`data/annotations/manifest.csv`) guarda las rutas relativas a esta carpeta.
+## 5. Indicar dónde están las imágenes originales (solo si las descargaste)
 
-## 5. Indicar dónde están las imágenes
-
-Define la variable de entorno `APO3_DATA` con la ruta de la carpeta. Hay que hacerlo **en cada terminal nueva**, o dejarla permanente.
+Define la variable de entorno `APO3_DATA` con la ruta de la carpeta `APO3`. Hay que hacerlo **en cada terminal nueva**, o dejarla permanente.
 
 PowerShell:
 ```bash
-$env:APO3_DATA = "D:\U\APO3"
+$env:APO3_DATA = "D:\Datos\APO3"
 ```
 
 cmd:
 ```bash
-set APO3_DATA=D:\U\APO3
+set APO3_DATA=D:\Datos\APO3
 ```
 
 Permanente (luego cierra y abre la terminal):
 ```bash
-setx APO3_DATA "D:\U\APO3"
+setx APO3_DATA "D:\Datos\APO3"
 ```
 
-## 6. Generar las imágenes recortadas
+Si no descargaste las imágenes originales, salta este paso.
 
-Los modelos no usan las fotos originales, sino **un recorte por fruta con el fondo en negro**. Las etiquetas y la partición ya están en el repositorio (`data/annotations/recortes.csv`); solo falta generar las imágenes.
+## 6. Poner las imágenes recortadas en el proyecto
 
-**Opción A (más rápida): pedirle a Fabio la carpeta `recortes`** por Drive y copiarla en `data/interim/recortes/`. Luego, para comprobar que no falta nada:
+Los modelos no usan las fotos originales, sino **un recorte por fruta con el fondo en negro**. Las etiquetas y la partición ya están en el repositorio (`data/annotations/recortes.csv`); solo faltan las imágenes.
+
+**Opción A (recomendada): descomprimir `recortes.zip`** dentro de `data\interim\`. El zip ya trae la carpeta `recortes`, así que queda en `data\interim\recortes\`. Desde la raíz del repositorio:
+
+```bash
+Expand-Archive recortes.zip -DestinationPath data\interim
+```
+
+(También sirve clic derecho → *Extraer todo...* eligiendo la carpeta `data\interim`.) Debe quedar así:
+
+```
+ProyectoFinal_APO3_CalidadFrutas\
+└── data\
+    └── interim\
+        └── recortes\
+            ├── archive2\
+            ├── fruitnet\
+            └── propias\
+```
+
+Luego comprueba que no falte nada:
 
 ```bash
 python -m src.data.recortes --verificar
 ```
 
-**Opción B: generarlas tú.** Tarda unos 30 a 45 minutos y usa todos los núcleos del procesador:
+Debe decir **"Imágenes que faltan: 0"**. Después puedes borrar `recortes.zip`. Aunque la carpeta queda dentro del proyecto, **no se sube a GitHub**: el `.gitignore` la excluye.
+
+**Opción B: generarlas tú** a partir de las imágenes originales (pasos 4 y 5). Tarda unos 30 a 45 minutos y usa todos los núcleos del procesador:
 
 ```bash
 python -m src.data.recortes --raiz "D:/U/APO3" --solo-imagenes
