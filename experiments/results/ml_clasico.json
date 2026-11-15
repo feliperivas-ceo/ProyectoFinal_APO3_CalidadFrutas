@@ -1,0 +1,196 @@
+{
+  "integrante": "A",
+  "tipo": "machine learning clásico sobre características manuales",
+  "clases": [
+    "buena",
+    "mala"
+  ],
+  "n_caracteristicas": 75,
+  "n": {
+    "train": 8309,
+    "val": 1905,
+    "test": 1793
+  },
+  "mejor_modelo": "SVM (RBF)",
+  "validacion_cruzada": [
+    {
+      "modelo": "Regresión logística",
+      "mejores_hiperparametros": {
+        "C": 10
+      },
+      "F1_train_cv": 0.9293552527548229,
+      "F1_valid_cv": 0.8895632957928473,
+      "desv_cv": 0.014403680198017682,
+      "combinaciones": 4,
+      "segundos": 18.1
+    },
+    {
+      "modelo": "SVM (RBF)",
+      "mejores_hiperparametros": {
+        "C": 3,
+        "gamma": "scale"
+      },
+      "F1_train_cv": 0.9929956583041338,
+      "F1_valid_cv": 0.9181422859658218,
+      "desv_cv": 0.005308586102517748,
+      "combinaciones": 12,
+      "segundos": 124.3
+    },
+    {
+      "modelo": "Random Forest",
+      "mejores_hiperparametros": {
+        "max_depth": 12,
+        "max_features": "sqrt",
+        "min_samples_leaf": 8,
+        "n_estimators": 300
+      },
+      "F1_train_cv": 0.9820706750718436,
+      "F1_valid_cv": 0.899234987828177,
+      "desv_cv": 0.011343511847179914,
+      "combinaciones": 18,
+      "segundos": 224.9
+    },
+    {
+      "modelo": "XGBoost",
+      "mejores_hiperparametros": {
+        "learning_rate": 0.05,
+        "max_depth": 3,
+        "n_estimators": 600,
+        "subsample": 0.8
+      },
+      "F1_train_cv": 0.9971455718046018,
+      "F1_valid_cv": 0.9132831847849585,
+      "desv_cv": 0.018498286467648263,
+      "combinaciones": 12,
+      "segundos": 47.1
+    }
+  ],
+  "val": {
+    "Trivial (mayoritaria)": {
+      "exactitud": 0.6194,
+      "exactitud_balanceada": 0.5,
+      "F1_macro": 0.3825,
+      "precision_macro": 0.3097,
+      "recall_macro": 0.5,
+      "AUC": 0.5
+    },
+    "Regresión logística": {
+      "exactitud": 0.926,
+      "exactitud_balanceada": 0.9315,
+      "F1_macro": 0.9229,
+      "precision_macro": 0.9176,
+      "recall_macro": 0.9315,
+      "AUC": 0.9835
+    },
+    "SVM (RBF)": {
+      "exactitud": 0.958,
+      "exactitud_balanceada": 0.9539,
+      "F1_macro": 0.9553,
+      "precision_macro": 0.9569,
+      "recall_macro": 0.9539,
+      "AUC": 0.9878
+    },
+    "Random Forest": {
+      "exactitud": 0.948,
+      "exactitud_balanceada": 0.9474,
+      "F1_macro": 0.9452,
+      "precision_macro": 0.9431,
+      "recall_macro": 0.9474,
+      "AUC": 0.9875
+    },
+    "XGBoost": {
+      "exactitud": 0.9496,
+      "exactitud_balanceada": 0.9476,
+      "F1_macro": 0.9467,
+      "precision_macro": 0.9458,
+      "recall_macro": 0.9476,
+      "AUC": 0.9887
+    }
+  },
+  "test": {
+    "Trivial (mayoritaria)": {
+      "exactitud": 0.618,
+      "exactitud_balanceada": 0.5,
+      "F1_macro": 0.3819,
+      "precision_macro": 0.309,
+      "recall_macro": 0.5,
+      "AUC": 0.5
+    },
+    "Regresión logística": {
+      "exactitud": 0.8963,
+      "exactitud_balanceada": 0.8952,
+      "F1_macro": 0.8912,
+      "precision_macro": 0.888,
+      "recall_macro": 0.8952,
+      "AUC": 0.955
+    },
+    "SVM (RBF)": {
+      "exactitud": 0.9113,
+      "exactitud_balanceada": 0.8959,
+      "F1_macro": 0.904,
+      "precision_macro": 0.9158,
+      "recall_macro": 0.8959,
+      "AUC": 0.972
+    },
+    "Random Forest": {
+      "exactitud": 0.8979,
+      "exactitud_balanceada": 0.8951,
+      "F1_macro": 0.8926,
+      "precision_macro": 0.8904,
+      "recall_macro": 0.8951,
+      "AUC": 0.9665
+    },
+    "XGBoost": {
+      "exactitud": 0.9091,
+      "exactitud_balanceada": 0.8997,
+      "F1_macro": 0.9029,
+      "precision_macro": 0.9067,
+      "recall_macro": 0.8997,
+      "AUC": 0.9721
+    }
+  },
+  "test_por_fruta": {
+    "banano": {
+      "n": 299,
+      "Regresión logística": 0.9662,
+      "SVM (RBF)": 0.9966,
+      "Random Forest": 0.9491,
+      "XGBoost": 0.9865
+    },
+    "granada": {
+      "n": 495,
+      "Regresión logística": 0.746,
+      "SVM (RBF)": 0.9037,
+      "Random Forest": 0.8682,
+      "XGBoost": 0.7994
+    },
+    "guayaba": {
+      "n": 202,
+      "Regresión logística": 0.8978,
+      "SVM (RBF)": 0.7581,
+      "Random Forest": 0.6976,
+      "XGBoost": 0.7751
+    },
+    "lima": {
+      "n": 236,
+      "Regresión logística": 0.9435,
+      "SVM (RBF)": 0.9871,
+      "Random Forest": 0.9611,
+      "XGBoost": 0.9698
+    },
+    "manzana": {
+      "n": 277,
+      "Regresión logística": 0.8328,
+      "SVM (RBF)": 0.9024,
+      "Random Forest": 0.8438,
+      "XGBoost": 0.8878
+    },
+    "naranja": {
+      "n": 284,
+      "Regresión logística": 0.8838,
+      "SVM (RBF)": 0.7709,
+      "Random Forest": 0.8941,
+      "XGBoost": 0.8892
+    }
+  }
+}
