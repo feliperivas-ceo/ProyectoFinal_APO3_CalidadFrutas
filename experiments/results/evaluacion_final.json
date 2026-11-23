@@ -1,0 +1,75 @@
+{
+  "clases": [
+    "buena",
+    "mala"
+  ],
+  "criterio_seleccion": "mayor F1 macro en validación",
+  "mejor_modelo": "Transfer ResNet18",
+  "mejor_F1_val": 0.9688,
+  "mejor_F1_test": 0.9664,
+  "mcnemar": [
+    {
+      "comparación": "Transfer ResNet18 vs Random Forest",
+      "b": 163,
+      "c": 34,
+      "estadistico": 83.16751269035532,
+      "p_valor": 7.538652838928485e-20,
+      "metodo": "chi cuadrado",
+      "significativo (p < 0,05)": true
+    },
+    {
+      "comparación": "Transfer ResNet18 vs Regresión logística",
+      "b": 159,
+      "c": 32,
+      "estadistico": 83.12041884816755,
+      "p_valor": 7.720407824532619e-20,
+      "metodo": "chi cuadrado",
+      "significativo (p < 0,05)": true
+    },
+    {
+      "comparación": "Transfer ResNet18 vs SVM (RBF)",
+      "b": 143,
+      "c": 40,
+      "estadistico": 56.85245901639344,
+      "p_valor": 4.697662103349209e-14,
+      "metodo": "chi cuadrado",
+      "significativo (p < 0,05)": true
+    },
+    {
+      "comparación": "Transfer ResNet18 vs Trivial (mayoritaria)",
+      "b": 659,
+      "c": 31,
+      "estadistico": 569.7521739130435,
+      "p_valor": 6.35660959511207e-126,
+      "metodo": "chi cuadrado",
+      "significativo (p < 0,05)": true
+    },
+    {
+      "comparación": "Transfer ResNet18 vs XGBoost",
+      "b": 155,
+      "c": 34,
+      "estadistico": 76.19047619047619,
+      "p_valor": 2.5758101615263793e-18,
+      "metodo": "chi cuadrado",
+      "significativo (p < 0,05)": true
+    },
+    {
+      "comparación": "Transfer ResNet18 vs CNN simple",
+      "b": 134,
+      "c": 35,
+      "estadistico": 56.828402366863905,
+      "p_valor": 4.755481897405821e-14,
+      "metodo": "chi cuadrado",
+      "significativo (p < 0,05)": true
+    }
+  ],
+  "modelos_evaluados": [
+    "Transfer ResNet18",
+    "SVM (RBF)",
+    "XGBoost",
+    "Random Forest",
+    "CNN simple",
+    "Regresión logística",
+    "Trivial (mayoritaria)"
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "integrante": "B",
+  "metodo": "diámetro equivalente normalizado sobre la máscara + terciles por fruta (train)",
+  "umbrales": {
+    "banano": {
+      "q1": 0.44291,
+      "q2": 0.5922,
+      "n": 1643
+    },
+    "granada": {
+      "q1": 0.38605,
+      "q2": 0.53524,
+      "n": 2386
+    },
+    "guayaba": {
+      "q1": 0.33521,
+      "q2": 0.48702,
+      "n": 996
+    },
+    "lima": {
+      "q1": 0.36902,
+      "q2": 0.48513,
+      "n": 1250
+    },
+    "manzana": {
+      "q1": 0.4796,
+      "q2": 0.58978,
+      "n": 1370
+    },
+    "naranja": {
+      "q1": 0.50117,
+      "q2": 0.56509,
+      "n": 1347
+    },
+    "todas": {
+      "q1": 0.42728,
+      "q2": 0.55227,
+      "n": 8992
+    }
+  },
+  "test": {
+    "Fruta real": {
+      "exactitud_vs_etiqueta": 0.9689092762487258,
+      "exactitud_vs_fruta_real": 1.0
+    },
+    "Sin fruta (terciles globales)": {
+      "exactitud_vs_etiqueta": 0.8649337410805301,
+      "exactitud_vs_fruta_real": 0.8470948012232415
+    },
+    "Fruta predicha por la CNN": {
+      "exactitud_vs_etiqueta": 0.8893985728848114,
+      "exactitud_vs_fruta_real": 0.9011213047910296
+    }
+  },
+  "fraccion_ambigua_test": 0.185
+}
