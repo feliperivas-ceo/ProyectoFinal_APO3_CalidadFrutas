@@ -79,7 +79,7 @@ class RecortesCNN(Dataset):
         self.y_calidad = self.df["calidad"].map({c: i for i, c in enumerate(clases)}).to_numpy()
         self.y_fruta = self.df["fruta"].map({f: i for i, f in enumerate(FRUTAS)}).to_numpy()
         self.imagenes = None
-        if en_memoria:
+        if en_memoria and len(self.df):
             # 8.300 imágenes de 128x128x3 en uint8 ocupan unos 400 MB
             self.imagenes = np.stack([leer_imagen(r, tamano) for r in self.df["ruta_abs"]])
 
@@ -239,7 +239,9 @@ def entrenar(modelo: nn.Module, dl_train: DataLoader, dl_val: DataLoader,
     modelo.to(disp)
     perdida_c = nn.CrossEntropyLoss(weight=pesos_clase.to(disp))
     perdida_f = nn.CrossEntropyLoss()
-    opt = torch.optim.Adam(modelo.parameters(), lr=hp.lr, weight_decay=hp.weight_decay)
+    # Solo se optimizan los pesos entrenables (en transfer learning hay capas congeladas)
+    entrenables = [p for p in modelo.parameters() if p.requires_grad]
+    opt = torch.optim.Adam(entrenables, lr=hp.lr, weight_decay=hp.weight_decay)
     planificador = torch.optim.lr_scheduler.ReduceLROnPlateau(
         opt, mode="max", factor=hp.factor_lr, patience=hp.paciencia_lr)
 
