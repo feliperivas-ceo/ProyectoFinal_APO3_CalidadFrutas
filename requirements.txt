@@ -5,6 +5,7 @@ seaborn>=0.13
 opencv-python>=4.9
 scikit-image>=0.22
 scikit-learn>=1.5
+scipy>=1.11
 xgboost>=2.0
 torch>=2.3
 torchvision>=0.18

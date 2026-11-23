@@ -53,7 +53,10 @@ Desarrollar un sistema de visión por computadora que, a partir de una imagen de
 | `04a_ml_clasico.ipynb` | 4. Modelado: regresión logística, SVM, Random Forest/XGBoost | A |
 | `04b_cnn.ipynb` | 4. Modelado: CNN | B |
 | `04c_mlp.ipynb` | 4. Modelado: MLP | C |
+| `04d_transfer_learning.ipynb` | 4. Modelado: transfer learning con ResNet18 (comparación) | B |
+| `04e_tamano.ipynb` | 4. Modelado: estimación del tamaño (diámetro normalizado) | B |
 | `05_evaluacion.ipynb` | 5. Evaluación comparativa | B |
+| `src/prediction/predictor.py` | 6. Despliegue: predicción completa sobre una foto (la usa la interfaz) | B |
 | `app/app.py` | 6. Despliegue | C |
 
 ## Datos
