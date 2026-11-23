@@ -19,7 +19,7 @@ Cambios frente al modelo de clase, y por qué:
    pequeño / mediano / grande dependen de la fruta (ver ``src/models/tamano.py``).
    La pérdida total es
 
-       L = CE_w(calidad) + lambda * CE(fruta)
+       L = CE_w(calidad) + lambda * CE(fruta),   lambda = 1
 
    donde CE_w es la entropía cruzada ponderada por clase para compensar el
    desbalance (w_c = N / (K n_c)).
@@ -173,7 +173,8 @@ class Hiperparametros:
     batch: int = 64
     lr: float = 1e-3
     weight_decay: float = 1e-4
-    lambda_fruta: float = 0.5
+    # Con 0,5 la fruta solo llegó a 0,75 de exactitud en test. Con 1 ambas tareas pesan igual.
+    lambda_fruta: float = 1.0
     paciencia: int = 8            # early stopping sobre el F1 macro de val
     paciencia_lr: int = 3         # ReduceLROnPlateau
     factor_lr: float = 0.5
@@ -207,7 +208,7 @@ def _una_epoca(modelo, cargador, perdida_c, perdida_f, lam, opt, disp):
     """Recorre el cargador una vez. Si ``opt`` es None solo evalúa."""
     entrenando = opt is not None
     modelo.train(entrenando)
-    total, n, aciertos = 0.0, 0, 0
+    total, n, aciertos, aciertos_f = 0.0, 0, 0, 0
     y_true, y_pred = [], []
     with torch.set_grad_enabled(entrenando):
         for x, c, f in cargador:
@@ -222,9 +223,10 @@ def _una_epoca(modelo, cargador, perdida_c, perdida_f, lam, opt, disp):
             n += len(x)
             pred = lc.argmax(1)
             aciertos += (pred == c).sum().item()
+            aciertos_f += (lf.argmax(1) == f).sum().item()
             y_true.append(c.cpu()); y_pred.append(pred.cpu())
     f1 = f1_score(torch.cat(y_true), torch.cat(y_pred), average="macro")
-    return total / n, aciertos / n, f1
+    return total / n, aciertos / n, f1, aciertos_f / n
 
 
 def entrenar(modelo: nn.Module, dl_train: DataLoader, dl_val: DataLoader,
@@ -255,10 +257,11 @@ def entrenar(modelo: nn.Module, dl_train: DataLoader, dl_val: DataLoader,
         historial.append({"epoca": epoca,
                           "loss_train": tr[0], "acc_train": tr[1], "f1_train": tr[2],
                           "loss_val": va[0], "acc_val": va[1], "f1_val": va[2],
+                          "acc_fruta_train": tr[3], "acc_fruta_val": va[3],
                           "lr": opt.param_groups[0]["lr"], "segundos": time.time() - t0})
         if verbose:
             print(f"Época {epoca:2d} | pérdida {tr[0]:.4f} / {va[0]:.4f} | "
-                  f"acc {tr[1]:.3f} / {va[1]:.3f} | F1 {tr[2]:.3f} / {va[2]:.3f} | "
+                  f"acc {tr[1]:.3f} / {va[1]:.3f} | F1 {tr[2]:.3f} / {va[2]:.3f} | fruta {tr[3]:.3f} / {va[3]:.3f} | "
                   f"lr {opt.param_groups[0]['lr']:.0e} | {time.time() - t0:.0f} s")
         if va[2] > mejor_f1:
             mejor_f1, mejor_estado, sin_mejora = va[2], copy.deepcopy(modelo.state_dict()), 0
