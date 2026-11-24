@@ -57,7 +57,26 @@ Desarrollar un sistema de visión por computadora que, a partir de una imagen de
 | `04e_tamano.ipynb` | 4. Modelado: estimación del tamaño (diámetro normalizado) | B |
 | `05_evaluacion.ipynb` | 5. Evaluación comparativa | B |
 | `src/prediction/predictor.py` | 6. Despliegue: predicción completa sobre una foto (la usa la interfaz) | B |
-| `app/app.py` | 6. Despliegue | C |
+| `app/app.py` | 6. Despliegue (interfaz Streamlit) | C |
+
+## Interfaz gráfica (despliegue)
+Con el entorno activo y los modelos en `experiments/checkpoints/`:
+
+```bash
+streamlit run app/app.py
+```
+
+Carga una foto o usa la cámara y muestra la calidad, la confianza y el tamaño. El modelo por defecto es el que B indica como mejor en `experiments/results/evaluacion_final.json` (Transfer ResNet18). Sus pesos (`transfer_resnet18.pt`) y los de la CNN no están en Git: se descargan del Release **modelos-v1** y se copian a `experiments/checkpoints/`. `cnn_simple.pt` y `ml_mlp.joblib` sí están en el repositorio.
+
+## Ética, impactos e informe
+| Documento | Contenido |
+|-----------|-----------|
+| [docs/ETICA.md](docs/ETICA.md) | Tabla de dilemas éticos, código de ética y medidas adoptadas |
+| [docs/IMPACTOS.md](docs/IMPACTOS.md) | Matriz de impactos social, económico, ambiental y global, con mitigación |
+| [docs/informe/informe_final.docx](docs/informe/informe_final.docx) | Informe final en plantilla IEEE (máximo 7 páginas) |
+| [docs/figuras/diagrama_crispdm.svg](docs/figuras/diagrama_crispdm.svg) | Diagrama de flujo de CRISP-DM aplicado al proyecto |
+| [docs/GUION_VIDEO.md](docs/GUION_VIDEO.md) | Guion del video de máximo 10 minutos |
+| [docs/AUDITORIA_RUBRICA.md](docs/AUDITORIA_RUBRICA.md) | Estado frente a la rúbrica y pendientes |
 
 ## Datos
 Las imágenes **no están dentro del repositorio** por su tamaño. Se descargan como zip desde el Release **[datos-v1](https://github.com/feliperivas-ceo/ProyectoFinal_APO3_CalidadFrutas/releases/tag/datos-v1)**:
