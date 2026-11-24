@@ -1,0 +1,192 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="572.4pt" height="208.44pt" viewBox="0 0 572.4 208.44" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-11-23T19:32:37.783318</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.0, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 208.44 
+L 572.4 208.44 
+L 572.4 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 16.128 157.9968 
+L 109.872 157.9968 
+Q 114.336 157.9968 114.336 153.5616 
+L 114.336 54.8784 
+Q 114.336 50.4432 109.872 50.4432 
+L 16.128 50.4432 
+Q 11.664 50.4432 11.664 54.8784 
+L 11.664 153.5616 
+Q 11.664 157.9968 16.128 157.9968 
+z
+" clip-path="url(#p4991608520)" style="fill: #dbe9f6; stroke: #333333; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 127.728 157.9968 
+L 221.472 157.9968 
+Q 225.936 157.9968 225.936 153.5616 
+L 225.936 54.8784 
+Q 225.936 50.4432 221.472 50.4432 
+L 127.728 50.4432 
+Q 123.264 50.4432 123.264 54.8784 
+L 123.264 153.5616 
+Q 123.264 157.9968 127.728 157.9968 
+z
+" clip-path="url(#p4991608520)" style="fill: #e3f1df; stroke: #333333; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 239.328 157.9968 
+L 333.072 157.9968 
+Q 337.536 157.9968 337.536 153.5616 
+L 337.536 54.8784 
+Q 337.536 50.4432 333.072 50.4432 
+L 239.328 50.4432 
+Q 234.864 50.4432 234.864 54.8784 
+L 234.864 153.5616 
+Q 234.864 157.9968 239.328 157.9968 
+z
+" clip-path="url(#p4991608520)" style="fill: #fdebd2; stroke: #333333; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 350.928 157.9968 
+L 444.672 157.9968 
+Q 449.136 157.9968 449.136 153.5616 
+L 449.136 54.8784 
+Q 449.136 50.4432 444.672 50.4432 
+L 350.928 50.4432 
+Q 346.464 50.4432 346.464 54.8784 
+L 346.464 153.5616 
+Q 346.464 157.9968 350.928 157.9968 
+z
+" clip-path="url(#p4991608520)" style="fill: #ecdff2; stroke: #333333; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 462.528 157.9968 
+L 556.272 157.9968 
+Q 560.736 157.9968 560.736 153.5616 
+L 560.736 54.8784 
+Q 560.736 50.4432 556.272 50.4432 
+L 462.528 50.4432 
+Q 458.064 50.4432 458.064 54.8784 
+L 458.064 153.5616 
+Q 458.064 157.9968 462.528 157.9968 
+z
+" clip-path="url(#p4991608520)" style="fill: #f9dede; stroke: #333333; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 115.222588 104.22 
+Q 118.801938 104.22 121.039647 104.22 
+" clip-path="url(#p4991608520)" style="fill: none; stroke: #333333; stroke-width: 1.2; stroke-linecap: round"/>
+    <path d="M 116.639647 102.02 
+L 121.039647 104.22 
+L 116.639647 106.42 
+z
+" clip-path="url(#p4991608520)" style="fill: #333333; stroke: #333333; stroke-width: 1.2; stroke-linecap: round"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 226.822588 104.22 
+Q 230.401938 104.22 232.639647 104.22 
+" clip-path="url(#p4991608520)" style="fill: none; stroke: #333333; stroke-width: 1.2; stroke-linecap: round"/>
+    <path d="M 228.239647 102.02 
+L 232.639647 104.22 
+L 228.239647 106.42 
+z
+" clip-path="url(#p4991608520)" style="fill: #333333; stroke: #333333; stroke-width: 1.2; stroke-linecap: round"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 338.422588 104.22 
+Q 342.001938 104.22 344.239647 104.22 
+" clip-path="url(#p4991608520)" style="fill: none; stroke: #333333; stroke-width: 1.2; stroke-linecap: round"/>
+    <path d="M 339.839647 102.02 
+L 344.239647 104.22 
+L 339.839647 106.42 
+z
+" clip-path="url(#p4991608520)" style="fill: #333333; stroke: #333333; stroke-width: 1.2; stroke-linecap: round"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 450.022588 104.22 
+Q 453.601938 104.22 455.839647 104.22 
+" clip-path="url(#p4991608520)" style="fill: none; stroke: #333333; stroke-width: 1.2; stroke-linecap: round"/>
+    <path d="M 451.439647 102.02 
+L 455.839647 104.22 
+L 451.439647 106.42 
+z
+" clip-path="url(#p4991608520)" style="fill: #333333; stroke: #333333; stroke-width: 1.2; stroke-linecap: round"/>
+   </g>
+   <g id="text_1">
+    <text style="font-weight: 700; font-size: 8.1px; font-family: 'DejaVu Sans'; text-anchor: middle" x="63" y="66.577134" transform="rotate(-0 63 66.577134)">Usuario</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 6.6px; font-family: 'DejaVu Sans'" transform="translate(19.476 89.983387)">Foto cargada</text>
+    <text style="font-size: 6.6px; font-family: 'DejaVu Sans'" transform="translate(19.476 99.664762)">o cámara web</text>
+    <text style="font-size: 6.6px; font-family: 'DejaVu Sans'" transform="translate(19.476 107.711606)">(st.camera_input)</text>
+   </g>
+   <g id="text_3">
+    <text style="font-weight: 700; font-size: 8.1px; font-family: 'DejaVu Sans'" transform="translate(156.678117 67.387925)">Interfaz</text>
+    <text style="font-weight: 700; font-size: 8.1px; font-family: 'DejaVu Sans'" transform="translate(148.981219 77.109507)">app/app.py</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 6.6px; font-family: 'DejaVu Sans'" transform="translate(131.076 90.622762)">Streamlit</text>
+    <text style="font-size: 6.6px; font-family: 'DejaVu Sans'" transform="translate(131.076 98.893387)">elige modelo, fruta</text>
+    <text style="font-size: 6.6px; font-family: 'DejaVu Sans'" transform="translate(131.076 107.803387)">y umbral de confianza</text>
+   </g>
+   <g id="text_5">
+    <text style="font-weight: 700; font-size: 8.1px; font-family: 'DejaVu Sans'" transform="translate(265.08368 67.387925)">Predictor</text>
+    <text style="font-weight: 700; font-size: 8.1px; font-family: 'DejaVu Sans'" transform="translate(279.411187 77.109507)">(B)</text>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 6.6px; font-family: 'DejaVu Sans'" transform="translate(242.676 89.793122)">segmentar → recorte</text>
+    <text style="font-size: 6.6px; font-family: 'DejaVu Sans'" transform="translate(242.676 98.893387)">128x128 igual que</text>
+    <text style="font-size: 6.6px; font-family: 'DejaVu Sans'" transform="translate(242.676 108.442762)">en entrenamiento</text>
+   </g>
+   <g id="text_7">
+    <text style="font-weight: 700; font-size: 8.1px; font-family: 'DejaVu Sans'; text-anchor: middle" x="397.8" y="66.577134" transform="rotate(-0 397.8 66.577134)">Modelo de calidad</text>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 6.6px; font-family: 'DejaVu Sans'" transform="translate(354.276 89.983387)">Transfer ResNet18 (mejor)</text>
+    <text style="font-size: 6.6px; font-family: 'DejaVu Sans'" transform="translate(354.276 99.474497)">CNN · MLP · SVM · XGB</text>
+    <text style="font-size: 6.6px; font-family: 'DejaVu Sans'" transform="translate(354.276 107.803387)">→ probabilidades</text>
+   </g>
+   <g id="text_9">
+    <text style="font-weight: 700; font-size: 8.1px; font-family: 'DejaVu Sans'; text-anchor: middle" x="509.4" y="66.577134" transform="rotate(-0 509.4 66.577134)">Salida</text>
+   </g>
+   <g id="text_10">
+    <text style="font-size: 6.6px; font-family: 'DejaVu Sans'" transform="translate(465.876 90.622762)">Calidad + confianza</text>
+    <text style="font-size: 6.6px; font-family: 'DejaVu Sans'" transform="translate(465.876 98.857809)">Tamaño (d_norm)</text>
+    <text style="font-size: 6.6px; font-family: 'DejaVu Sans'" transform="translate(465.876 108.442762)">Alerta si conf. &lt; 70 %</text>
+   </g>
+   <g id="text_11">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: middle" x="286.2" y="21.06" transform="rotate(-0 286.2 21.06)">Arquitectura de despliegue (fase 6 de CRISP-DM)</text>
+   </g>
+   <g id="text_12">
+    <text style="font-style: italic; font-size: 7.5px; font-family: 'DejaVu Sans'; text-anchor: middle" x="286.2" y="181.836" transform="rotate(-0 286.2 181.836)">Todo corre en el equipo del usuario: la foto se procesa en memoria y no se guarda ni se envía.</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p4991608520">
+   <rect x="7.2" y="7.2" width="558" height="194.04"/>
+  </clipPath>
+ </defs>
+</svg>
