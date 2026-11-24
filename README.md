@@ -75,7 +75,7 @@ Carga una foto o usa la cámara y muestra la calidad, la confianza y el tamaño.
 | [docs/IMPACTOS.md](docs/IMPACTOS.md) | Matriz de impactos social, económico, ambiental y global, con mitigación |
 | [docs/informe/informe_final.docx](docs/informe/informe_final.docx) | Informe final en plantilla IEEE (máximo 7 páginas) |
 | [docs/figuras/diagrama_crispdm.svg](docs/figuras/diagrama_crispdm.svg) | Diagrama de flujo de CRISP-DM aplicado al proyecto |
-| [docs/GUION_VIDEO.md](docs/GUION_VIDEO.md) | Guion del video de máximo 10 minutos |
+| [docs/GUION_VIDEO.md](docs/GUION_VIDEO.md) | Guion del video de máximo 10 minutos. **Video:** _pendiente: pegar aquí el enlace_ |
 | [docs/AUDITORIA_RUBRICA.md](docs/AUDITORIA_RUBRICA.md) | Estado frente a la rúbrica y pendientes |
 
 ## Datos

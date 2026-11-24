@@ -63,3 +63,23 @@ def fijar_semilla(seed: int = SEED) -> None:
         torch.backends.cudnn.benchmark = False
     except ImportError:
         pass
+
+
+def cargar_pesos(ruta, disp=None) -> dict:
+    """Carga un checkpoint de PyTorch de forma segura (``weights_only=True``).
+
+    ``torch.load`` con pickle completo ejecuta código arbitrario si el archivo es
+    malicioso. Con ``weights_only=True`` solo se aceptan tensores, listas y
+    diccionarios. Si un checkpoint antiguo trae otros objetos, se avisa y se
+    carga con pickle completo: hazlo únicamente con archivos del Release del equipo.
+    """
+    import warnings
+
+    import torch
+
+    try:
+        return torch.load(ruta, map_location=disp, weights_only=True)
+    except Exception as e:  # pickle.UnpicklingError y similares
+        warnings.warn(f"{ruta}: no se pudo cargar con weights_only=True ({e}). "
+                      "Se usa pickle completo; verifica el SHA-256 del archivo.")
+        return torch.load(ruta, map_location=disp, weights_only=False)

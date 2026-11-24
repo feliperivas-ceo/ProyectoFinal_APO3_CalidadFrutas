@@ -285,7 +285,8 @@ def guardar_checkpoint(ruta, modelo: CNNSimple, clases: list[str], hp: Hiperpara
 def cargar_checkpoint(ruta, disp: torch.device | None = None):
     """Carga una CNNSimple guardada con ``guardar_checkpoint``. Útil para la interfaz."""
     disp = disp or dispositivo()
-    ck = torch.load(ruta, map_location=disp, weights_only=False)
+    from src.utils.config import cargar_pesos
+    ck = cargar_pesos(ruta, disp)
     modelo = CNNSimple(len(ck["clases"]), len(ck["frutas"])).to(disp)
     modelo.load_state_dict(ck["estado"])
     modelo.eval()
