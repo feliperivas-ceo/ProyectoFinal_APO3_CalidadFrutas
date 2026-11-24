@@ -41,3 +41,5 @@ desktop.ini
 # Excepción: la CNN simple pesa ~1,5 MB y la interfaz la necesita para predecir.
 # (Va al final para que tenga prioridad sobre las reglas de experiments/checkpoints y *.pt)
 !experiments/checkpoints/cnn_simple.pt
+# Excepción: el MLP de C pesa ~260 KB y la interfaz lo ofrece como modelo alternativo.
+!experiments/checkpoints/ml_mlp.joblib
