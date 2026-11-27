@@ -3,54 +3,54 @@
   "metodo": "diámetro equivalente normalizado sobre la máscara + terciles por fruta (train)",
   "umbrales": {
     "banano": {
-      "q1": 0.44291,
-      "q2": 0.5922,
-      "n": 1643
+      "q1": 0.45562,
+      "q2": 0.6007,
+      "n": 1527
     },
     "granada": {
-      "q1": 0.38605,
-      "q2": 0.53524,
-      "n": 2386
+      "q1": 0.38692,
+      "q2": 0.53528,
+      "n": 2372
     },
     "guayaba": {
-      "q1": 0.33521,
-      "q2": 0.48702,
-      "n": 996
+      "q1": 0.34324,
+      "q2": 0.49185,
+      "n": 973
     },
     "lima": {
-      "q1": 0.36902,
-      "q2": 0.48513,
-      "n": 1250
+      "q1": 0.38729,
+      "q2": 0.49033,
+      "n": 1197
     },
     "manzana": {
-      "q1": 0.4796,
-      "q2": 0.58978,
-      "n": 1370
+      "q1": 0.48006,
+      "q2": 0.59009,
+      "n": 1360
     },
     "naranja": {
-      "q1": 0.50117,
-      "q2": 0.56509,
-      "n": 1347
+      "q1": 0.50188,
+      "q2": 0.56522,
+      "n": 1342
     },
     "todas": {
-      "q1": 0.42728,
-      "q2": 0.55227,
-      "n": 8992
+      "q1": 0.4329,
+      "q2": 0.55451,
+      "n": 8771
     }
   },
   "test": {
     "Fruta real": {
-      "exactitud_vs_etiqueta": 0.9689092762487258,
+      "exactitud_vs_etiqueta": 0.9653725078698846,
       "exactitud_vs_fruta_real": 1.0
     },
     "Sin fruta (terciles globales)": {
-      "exactitud_vs_etiqueta": 0.8649337410805301,
-      "exactitud_vs_fruta_real": 0.8470948012232415
+      "exactitud_vs_etiqueta": 0.8557187827911857,
+      "exactitud_vs_fruta_real": 0.8305351521511017
     },
     "Fruta predicha por la CNN": {
-      "exactitud_vs_etiqueta": 0.8893985728848114,
-      "exactitud_vs_fruta_real": 0.9011213047910296
+      "exactitud_vs_etiqueta": 0.8966421825813221,
+      "exactitud_vs_fruta_real": 0.9171038824763903
     }
   },
-  "fraccion_ambigua_test": 0.185
+  "fraccion_ambigua_test": 0.1878
 }
