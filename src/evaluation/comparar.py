@@ -43,7 +43,7 @@ from src.utils.config import FRUTAS, FUENTES_MODELO, PATHS, SEED
 
 ARCHIVOS = {"ml_clasico.json": "A", "cnn.json": "B", "transfer.json": "B", "mlp.json": "C"}
 NOMBRES_ML = {"regresión": "Regresión logística", "regresion": "Regresión logística", "svm": "SVM (RBF)",
-              "random": "Random Forest", "xgboost": "XGBoost", "trivial": "Trivial (mayoritaria)"}
+              "random": "Random Forest", "xgboost": "XGBoost", "trivial": "Trivial (mayoritaria)", "mlp": "MLP"}
 METRICAS = ["exactitud", "exactitud_balanceada", "F1_macro", "precision_macro", "recall_macro", "AUC"]
 META_CARACT = ["id_recorte", "fruta", "calidad", "tamano", "split", "grupo", "fuente"]
 
@@ -140,7 +140,10 @@ def predecir_ml_clasico(split: str = "test", dir_ck: Path = PATHS["checkpoints"]
         nombre = NOMBRES_ML.get(ruta.stem.removeprefix("ml_"), ruta.stem)
         salida[nombre] = pd.DataFrame({
             "id_recorte": sub["id_recorte"].to_numpy(), "fruta": sub["fruta"].to_numpy(),
-            "calidad": sub["calidad"].to_numpy(), "pred": [clases[k] for k in prob.argmax(1)],
+            "calidad": sub["calidad"].to_numpy(),
+            # predict() y no argmax(predict_proba): en la SVM con probability=True pueden diferir
+            "pred": [clases[int(v)] if isinstance(v, (int, np.integer)) else v
+                     for v in d["modelo"].predict(sub[feats].to_numpy())],
             **{f"prob_{c}": prob[:, k] for k, c in enumerate(clases)},
         })
     return salida

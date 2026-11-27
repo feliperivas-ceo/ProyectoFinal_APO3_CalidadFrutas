@@ -1,23 +1,23 @@
 """Interfaz gráfica (Streamlit) del clasificador de calidad y tamaño de frutas.
 
-Fase CRISP-DM 6: Despliegue. Responsable: Integrante C.
+Fase CRISP-DM 6: Despliegue.
 
 Permite cargar una foto o capturarla con la cámara y muestra:
-  - la clase de calidad (buena / mala, y regular cuando se integre) con su confianza,
+  - la clase de calidad (buena, regular o mala) con su confianza,
   - el tamaño relativo (pequeño, mediano, grande) y el diámetro normalizado,
   - la fruta reconocida, la caja sobre la foto y el recorte que ve el modelo.
 
-Toda la lógica de predicción está en ``src/prediction/predictor.py`` (B), que
+Toda la lógica de predicción está en ``src/prediction/predictor.py``, que
 aplica a la foto **el mismo preprocesamiento** con el que se entrenaron los
 modelos. Esta interfaz solo la usa; no repite ningún paso.
 
 Ejecución (desde la raíz del repositorio):
     streamlit run app/app.py
 
-El modelo por defecto es el que B indica como mejor en
+El modelo por defecto es el mejor según
 ``experiments/results/evaluacion_final.json`` (hoy, Transfer ResNet18). Sus pesos
 no están en Git: se descargan del Release ``modelos-v1`` y se copian a
-``experiments/checkpoints/`` (ver docs/GUIA_EJECUCION.md).
+``experiments/checkpoints/`` (ver README.md).
 
 Privacidad: la foto se procesa en memoria, en el computador donde corre la
 aplicación. No se guarda en disco ni se envía a ningún servidor.

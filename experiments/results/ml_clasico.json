@@ -23,7 +23,7 @@
       "F1_valid_cv": 0.6445744094670233,
       "desv_cv": 0.030513961616116518,
       "combinaciones": 4,
-      "segundos": 4.9
+      "segundos": 19.6
     },
     {
       "modelo": "SVM (RBF)",
@@ -35,35 +35,35 @@
       "F1_valid_cv": 0.6921572200948076,
       "desv_cv": 0.06256464813798912,
       "combinaciones": 12,
-      "segundos": 228.6
+      "segundos": 117.5
     },
     {
       "modelo": "Random Forest",
       "mejores_hiperparametros": {
-        "max_depth": null,
-        "max_features": 0.3,
+        "max_depth": 12,
+        "max_features": "sqrt",
         "min_samples_leaf": 8,
         "n_estimators": 300
       },
-      "F1_train_cv": 0.9200450192791687,
-      "F1_valid_cv": 0.663064516196299,
-      "desv_cv": 0.06823718645661003,
+      "F1_train_cv": 0.8548358472897306,
+      "F1_valid_cv": 0.6750880288510118,
+      "desv_cv": 0.049380025284641305,
       "combinaciones": 18,
-      "segundos": 949.9
+      "segundos": 110.0
     },
     {
       "modelo": "XGBoost",
       "mejores_hiperparametros": {
         "learning_rate": 0.05,
-        "max_depth": 3,
+        "max_depth": 5,
         "n_estimators": 300,
         "subsample": 0.8
       },
-      "F1_train_cv": 0.88139779138862,
-      "F1_valid_cv": 0.6855754744982349,
-      "desv_cv": 0.057768357431926584,
+      "F1_train_cv": 0.9969444045374093,
+      "F1_valid_cv": 0.6733883799919871,
+      "desv_cv": 0.056995575992906396,
       "combinaciones": 12,
-      "segundos": 239.4
+      "segundos": 77.5
     }
   ],
   "val": {
@@ -92,20 +92,20 @@
       "AUC": 0.957
     },
     "Random Forest": {
-      "exactitud": 0.9077,
-      "exactitud_balanceada": 0.6383,
-      "F1_macro": 0.6377,
-      "precision_macro": 0.6372,
-      "recall_macro": 0.6383,
-      "AUC": 0.9522
+      "exactitud": 0.8953,
+      "exactitud_balanceada": 0.6686,
+      "F1_macro": 0.6531,
+      "precision_macro": 0.6463,
+      "recall_macro": 0.6686,
+      "AUC": 0.9532
     },
     "XGBoost": {
-      "exactitud": 0.8953,
-      "exactitud_balanceada": 0.6886,
-      "F1_macro": 0.6707,
-      "precision_macro": 0.6612,
-      "recall_macro": 0.6886,
-      "AUC": 0.9535
+      "exactitud": 0.9192,
+      "exactitud_balanceada": 0.6595,
+      "F1_macro": 0.6669,
+      "precision_macro": 0.68,
+      "recall_macro": 0.6595,
+      "AUC": 0.9614
     }
   },
   "test": {
@@ -134,20 +134,20 @@
       "AUC": 0.962
     },
     "Random Forest": {
-      "exactitud": 0.8825,
-      "exactitud_balanceada": 0.6552,
-      "F1_macro": 0.672,
-      "precision_macro": 0.7107,
-      "recall_macro": 0.6552,
-      "AUC": 0.9612
+      "exactitud": 0.873,
+      "exactitud_balanceada": 0.7511,
+      "F1_macro": 0.7114,
+      "precision_macro": 0.6884,
+      "recall_macro": 0.7511,
+      "AUC": 0.9616
     },
     "XGBoost": {
-      "exactitud": 0.8772,
-      "exactitud_balanceada": 0.7498,
-      "F1_macro": 0.7287,
-      "precision_macro": 0.7129,
-      "recall_macro": 0.7498,
-      "AUC": 0.9615
+      "exactitud": 0.904,
+      "exactitud_balanceada": 0.7494,
+      "F1_macro": 0.7828,
+      "precision_macro": 0.8379,
+      "recall_macro": 0.7494,
+      "AUC": 0.9683
     }
   },
   "test_por_fruta": {
@@ -155,43 +155,43 @@
       "n": 324,
       "Regresión logística": 0.7194,
       "SVM (RBF)": 0.9474,
-      "Random Forest": 0.6947,
-      "XGBoost": 0.8328
+      "Random Forest": 0.8237,
+      "XGBoost": 0.8595
     },
     "granada": {
       "n": 517,
       "Regresión logística": 0.6011,
       "SVM (RBF)": 0.6658,
-      "Random Forest": 0.5777,
-      "XGBoost": 0.6137
+      "Random Forest": 0.6844,
+      "XGBoost": 0.8006
     },
     "guayaba": {
       "n": 217,
       "Regresión logística": 0.7681,
       "SVM (RBF)": 0.6907,
-      "Random Forest": 0.5406,
-      "XGBoost": 0.749
+      "Random Forest": 0.683,
+      "XGBoost": 0.7195
     },
     "lima": {
       "n": 259,
       "Regresión logística": 0.6365,
       "SVM (RBF)": 0.6324,
-      "Random Forest": 0.6271,
-      "XGBoost": 0.6153
+      "Random Forest": 0.6278,
+      "XGBoost": 0.6418
     },
     "manzana": {
       "n": 292,
       "Regresión logística": 0.6348,
       "SVM (RBF)": 0.6672,
-      "Random Forest": 0.7252,
-      "XGBoost": 0.6857
+      "Random Forest": 0.6569,
+      "XGBoost": 0.714
     },
     "naranja": {
       "n": 297,
       "Regresión logística": 0.5114,
       "SVM (RBF)": 0.5582,
-      "Random Forest": 0.695,
-      "XGBoost": 0.7075
+      "Random Forest": 0.6412,
+      "XGBoost": 0.8084
     }
   }
 }

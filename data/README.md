@@ -7,7 +7,7 @@ Release **[datos-v1](https://github.com/feliperivas-ceo/ProyectoFinal_APO3_Calid
 
 | Archivo | ¿Necesario? | Dónde se descomprime | Resultado |
 |---------|:-----------:|----------------------|-----------|
-| `recortes.zip` | ✅ Sí | `data\interim\` | `data\interim\recortes\<fuente>\*.png` |
+| `recortes.zip` | Sí | `data\interim\` | `data\interim\recortes\<fuente>\*.png` |
 | `imagenes_originales_parte1.zip` | Opcional | Una carpeta fuera del proyecto, por ejemplo `D:\Datos` | `D:\Datos\APO3\...` |
 | `imagenes_originales_parte2.zip` | Opcional | La misma carpeta | Se junta con la parte 1 |
 | `imagenes_originales_parte3.zip` | Opcional | La misma carpeta | Se junta con la parte 1 |
@@ -21,15 +21,21 @@ APO3/
 └── Photos of Fruits and Vegetables _ APO III/  # fotos propias
 ```
 
-Paso a paso en [docs/GUIA_EJECUCION.md](../docs/GUIA_EJECUCION.md) (pasos 4 a 6).
+Para comprobar que los recortes quedaron completos:
+
+```bash
+python -m src.data.recortes --verificar
+```
+
+Debe decir "Imágenes que faltan: 0". Si se tienen las imágenes originales, los recortes también se pueden regenerar con `python -m src.data.recortes --raiz "D:/Datos/APO3" --solo-imagenes` (la opción `--solo-imagenes` evita sobrescribir `recortes.csv` y la partición).
 
 ## Fuentes
 
 | Carpeta | Fuente | Contenido | ¿Se usa en los modelos? |
 |---------|--------|-----------|:-----------------------:|
-| `FruitNetIndian_Fruits/FruitNetDataset` | [Fruit Quality Classification (Kaggle)](https://www.kaggle.com/datasets/ryandpark/fruit-quality-classification) | 6 frutas (manzana, banano, guayaba, lima, naranja, granada) en calidad buena y mala, más la carpeta Mixed | ✅ Base principal |
-| `archive2` | Bancos de imágenes (Alamy, Getty, Shutterstock, Vecteezy) | Durazno, granada y fresa, frescas y podridas | ❌ Licencia no verificada (ver `docs/DEFINICION_ETIQUETAS.md`) |
-| `Photos of Fruits and Vegetables _ APO III` | Recolección propia del grupo y de la clase | Fotos de mercado y hogar | ✅ Prueba externa |
+| `FruitNetIndian_Fruits/FruitNetDataset` | [Fruit Quality Classification (Kaggle)](https://www.kaggle.com/datasets/ryandpark/fruit-quality-classification) | 6 frutas (manzana, banano, guayaba, lima, naranja, granada) en calidad buena y mala, más la carpeta Mixed | Sí, base principal |
+| `archive2` | Bancos de imágenes (Alamy, Getty, Shutterstock, Vecteezy) | Durazno, granada y fresa, frescas y podridas | No, licencia no verificada (ver `docs/DEFINICION_ETIQUETAS.md`) |
+| `Photos of Fruits and Vegetables _ APO III` | Recolección propia del grupo y de la clase | Fotos de mercado y hogar | Sí, prueba externa |
 
 ## Advertencias
 - En la descarga original, `Processed Images_Fruits` es **un duplicado exacto** de `FruitNetDataset`. Usar solo `FruitNetDataset`.
@@ -103,7 +109,7 @@ La columna `split` de `recortes.csv` tiene el subconjunto de cada recorte ok: `t
 python -m src.data.particion
 ```
 
-**No cambien la partición por su cuenta.** Para cargar los datos usen siempre `src/data/cargar.py`:
+Los datos se cargan siempre con `src/data/cargar.py`:
 
 ```python
 from src.data.cargar import cargar_recortes, leer_imagen, RecortesDataset
