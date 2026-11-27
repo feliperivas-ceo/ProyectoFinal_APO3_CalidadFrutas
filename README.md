@@ -7,8 +7,8 @@ Proyecto final del curso **Algoritmos y Programación III**, Universidad Icesi, 
 
 | Entregable | Enlace |
 |------------|--------|
-| Informe final (plantilla IEEE) | [docs/informe/informe_final.docx](docs/informe/informe_final.docx) |
-| Video de presentación | _[PEGAR AQUÍ EL ENLACE AL VIDEO]_ |
+| Informe final (plantilla IEEE) | [docs/informe/Informe.pdf](docs/informe/Informe.pdf) |
+| Video de presentación | [youtu.be/pjFCR3mvopo](https://youtu.be/pjFCR3mvopo) |
 | Datos (recortes e imágenes originales) | [Release datos-v1](https://github.com/feliperivas-ceo/ProyectoFinal_APO3_CalidadFrutas/releases/tag/datos-v1) |
 | Modelos entrenados | [Release modelos-v1](https://github.com/feliperivas-ceo/ProyectoFinal_APO3_CalidadFrutas/releases/tag/modelos-v1) |
 
