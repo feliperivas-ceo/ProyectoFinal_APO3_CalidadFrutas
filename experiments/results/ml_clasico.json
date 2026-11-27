@@ -3,194 +3,195 @@
   "tipo": "machine learning clásico sobre características manuales",
   "clases": [
     "buena",
-    "mala"
+    "mala",
+    "regular"
   ],
   "n_caracteristicas": 75,
   "n": {
-    "train": 8309,
-    "val": 1905,
-    "test": 1793
+    "train": 8771,
+    "val": 2091,
+    "test": 1906
   },
-  "mejor_modelo": "SVM (RBF)",
+  "mejor_modelo": "Regresión logística",
   "validacion_cruzada": [
     {
       "modelo": "Regresión logística",
       "mejores_hiperparametros": {
-        "C": 10
+        "C": 0.1
       },
-      "F1_train_cv": 0.9293552527548229,
-      "F1_valid_cv": 0.8895632957928473,
-      "desv_cv": 0.014403680198017682,
+      "F1_train_cv": 0.7082300240786652,
+      "F1_valid_cv": 0.6445744094670233,
+      "desv_cv": 0.030513961616116518,
       "combinaciones": 4,
-      "segundos": 18.1
+      "segundos": 4.9
     },
     {
       "modelo": "SVM (RBF)",
       "mejores_hiperparametros": {
-        "C": 3,
-        "gamma": "scale"
+        "C": 10,
+        "gamma": 0.003
       },
-      "F1_train_cv": 0.9929956583041338,
-      "F1_valid_cv": 0.9181422859658218,
-      "desv_cv": 0.005308586102517748,
+      "F1_train_cv": 0.8488913792738894,
+      "F1_valid_cv": 0.6921572200948076,
+      "desv_cv": 0.06256464813798912,
       "combinaciones": 12,
-      "segundos": 124.3
+      "segundos": 228.6
     },
     {
       "modelo": "Random Forest",
       "mejores_hiperparametros": {
-        "max_depth": 12,
-        "max_features": "sqrt",
+        "max_depth": null,
+        "max_features": 0.3,
         "min_samples_leaf": 8,
         "n_estimators": 300
       },
-      "F1_train_cv": 0.9820706750718436,
-      "F1_valid_cv": 0.899234987828177,
-      "desv_cv": 0.011343511847179914,
+      "F1_train_cv": 0.9200450192791687,
+      "F1_valid_cv": 0.663064516196299,
+      "desv_cv": 0.06823718645661003,
       "combinaciones": 18,
-      "segundos": 224.9
+      "segundos": 949.9
     },
     {
       "modelo": "XGBoost",
       "mejores_hiperparametros": {
         "learning_rate": 0.05,
         "max_depth": 3,
-        "n_estimators": 600,
+        "n_estimators": 300,
         "subsample": 0.8
       },
-      "F1_train_cv": 0.9971455718046018,
-      "F1_valid_cv": 0.9132831847849585,
-      "desv_cv": 0.018498286467648263,
+      "F1_train_cv": 0.88139779138862,
+      "F1_valid_cv": 0.6855754744982349,
+      "desv_cv": 0.057768357431926584,
       "combinaciones": 12,
-      "segundos": 47.1
+      "segundos": 239.4
     }
   ],
   "val": {
     "Trivial (mayoritaria)": {
-      "exactitud": 0.6194,
-      "exactitud_balanceada": 0.5,
-      "F1_macro": 0.3825,
-      "precision_macro": 0.3097,
-      "recall_macro": 0.5,
+      "exactitud": 0.6088,
+      "exactitud_balanceada": 0.3333,
+      "F1_macro": 0.2523,
+      "precision_macro": 0.2029,
+      "recall_macro": 0.3333,
       "AUC": 0.5
     },
     "Regresión logística": {
-      "exactitud": 0.926,
-      "exactitud_balanceada": 0.9315,
-      "F1_macro": 0.9229,
-      "precision_macro": 0.9176,
-      "recall_macro": 0.9315,
-      "AUC": 0.9835
+      "exactitud": 0.8446,
+      "exactitud_balanceada": 0.8252,
+      "F1_macro": 0.6825,
+      "precision_macro": 0.6611,
+      "recall_macro": 0.8252,
+      "AUC": 0.9523
     },
     "SVM (RBF)": {
-      "exactitud": 0.958,
-      "exactitud_balanceada": 0.9539,
-      "F1_macro": 0.9553,
-      "precision_macro": 0.9569,
-      "recall_macro": 0.9539,
-      "AUC": 0.9878
+      "exactitud": 0.9015,
+      "exactitud_balanceada": 0.6967,
+      "F1_macro": 0.681,
+      "precision_macro": 0.6742,
+      "recall_macro": 0.6967,
+      "AUC": 0.957
     },
     "Random Forest": {
-      "exactitud": 0.948,
-      "exactitud_balanceada": 0.9474,
-      "F1_macro": 0.9452,
-      "precision_macro": 0.9431,
-      "recall_macro": 0.9474,
-      "AUC": 0.9875
+      "exactitud": 0.9077,
+      "exactitud_balanceada": 0.6383,
+      "F1_macro": 0.6377,
+      "precision_macro": 0.6372,
+      "recall_macro": 0.6383,
+      "AUC": 0.9522
     },
     "XGBoost": {
-      "exactitud": 0.9496,
-      "exactitud_balanceada": 0.9476,
-      "F1_macro": 0.9467,
-      "precision_macro": 0.9458,
-      "recall_macro": 0.9476,
-      "AUC": 0.9887
+      "exactitud": 0.8953,
+      "exactitud_balanceada": 0.6886,
+      "F1_macro": 0.6707,
+      "precision_macro": 0.6612,
+      "recall_macro": 0.6886,
+      "AUC": 0.9535
     }
   },
   "test": {
     "Trivial (mayoritaria)": {
-      "exactitud": 0.618,
-      "exactitud_balanceada": 0.5,
-      "F1_macro": 0.3819,
-      "precision_macro": 0.309,
-      "recall_macro": 0.5,
+      "exactitud": 0.6076,
+      "exactitud_balanceada": 0.3333,
+      "F1_macro": 0.252,
+      "precision_macro": 0.2025,
+      "recall_macro": 0.3333,
       "AUC": 0.5
     },
     "Regresión logística": {
-      "exactitud": 0.8963,
-      "exactitud_balanceada": 0.8952,
-      "F1_macro": 0.8912,
-      "precision_macro": 0.888,
-      "recall_macro": 0.8952,
-      "AUC": 0.955
+      "exactitud": 0.8111,
+      "exactitud_balanceada": 0.8068,
+      "F1_macro": 0.6456,
+      "precision_macro": 0.6372,
+      "recall_macro": 0.8068,
+      "AUC": 0.9327
     },
     "SVM (RBF)": {
-      "exactitud": 0.9113,
-      "exactitud_balanceada": 0.8959,
-      "F1_macro": 0.904,
-      "precision_macro": 0.9158,
-      "recall_macro": 0.8959,
-      "AUC": 0.972
+      "exactitud": 0.8851,
+      "exactitud_balanceada": 0.8015,
+      "F1_macro": 0.7345,
+      "precision_macro": 0.7067,
+      "recall_macro": 0.8015,
+      "AUC": 0.962
     },
     "Random Forest": {
-      "exactitud": 0.8979,
-      "exactitud_balanceada": 0.8951,
-      "F1_macro": 0.8926,
-      "precision_macro": 0.8904,
-      "recall_macro": 0.8951,
-      "AUC": 0.9665
+      "exactitud": 0.8825,
+      "exactitud_balanceada": 0.6552,
+      "F1_macro": 0.672,
+      "precision_macro": 0.7107,
+      "recall_macro": 0.6552,
+      "AUC": 0.9612
     },
     "XGBoost": {
-      "exactitud": 0.9091,
-      "exactitud_balanceada": 0.8997,
-      "F1_macro": 0.9029,
-      "precision_macro": 0.9067,
-      "recall_macro": 0.8997,
-      "AUC": 0.9721
+      "exactitud": 0.8772,
+      "exactitud_balanceada": 0.7498,
+      "F1_macro": 0.7287,
+      "precision_macro": 0.7129,
+      "recall_macro": 0.7498,
+      "AUC": 0.9615
     }
   },
   "test_por_fruta": {
     "banano": {
-      "n": 299,
-      "Regresión logística": 0.9662,
-      "SVM (RBF)": 0.9966,
-      "Random Forest": 0.9491,
-      "XGBoost": 0.9865
+      "n": 324,
+      "Regresión logística": 0.7194,
+      "SVM (RBF)": 0.9474,
+      "Random Forest": 0.6947,
+      "XGBoost": 0.8328
     },
     "granada": {
-      "n": 495,
-      "Regresión logística": 0.746,
-      "SVM (RBF)": 0.9037,
-      "Random Forest": 0.8682,
-      "XGBoost": 0.7994
+      "n": 517,
+      "Regresión logística": 0.6011,
+      "SVM (RBF)": 0.6658,
+      "Random Forest": 0.5777,
+      "XGBoost": 0.6137
     },
     "guayaba": {
-      "n": 202,
-      "Regresión logística": 0.8978,
-      "SVM (RBF)": 0.7581,
-      "Random Forest": 0.6976,
-      "XGBoost": 0.7751
+      "n": 217,
+      "Regresión logística": 0.7681,
+      "SVM (RBF)": 0.6907,
+      "Random Forest": 0.5406,
+      "XGBoost": 0.749
     },
     "lima": {
-      "n": 236,
-      "Regresión logística": 0.9435,
-      "SVM (RBF)": 0.9871,
-      "Random Forest": 0.9611,
-      "XGBoost": 0.9698
+      "n": 259,
+      "Regresión logística": 0.6365,
+      "SVM (RBF)": 0.6324,
+      "Random Forest": 0.6271,
+      "XGBoost": 0.6153
     },
     "manzana": {
-      "n": 277,
-      "Regresión logística": 0.8328,
-      "SVM (RBF)": 0.9024,
-      "Random Forest": 0.8438,
-      "XGBoost": 0.8878
+      "n": 292,
+      "Regresión logística": 0.6348,
+      "SVM (RBF)": 0.6672,
+      "Random Forest": 0.7252,
+      "XGBoost": 0.6857
     },
     "naranja": {
-      "n": 284,
-      "Regresión logística": 0.8838,
-      "SVM (RBF)": 0.7709,
-      "Random Forest": 0.8941,
-      "XGBoost": 0.8892
+      "n": 297,
+      "Regresión logística": 0.5114,
+      "SVM (RBF)": 0.5582,
+      "Random Forest": 0.695,
+      "XGBoost": 0.7075
     }
   }
 }
